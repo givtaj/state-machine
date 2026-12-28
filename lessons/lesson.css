@@ -30,7 +30,7 @@ summary{cursor:pointer;gap:6px;color:#485668;list-style:none;font-size:14px;font
 summary::-webkit-details-marker{display:none}
 summary .icon{width:16px}
 #lessons[open] summary .icon{transform:rotate(180deg)}
-#lessons div{position:absolute;left:8px;top:calc(100% + 10px);background:white;border:1px solid var(--line);border-radius:13px;
+#lessons div{position:absolute;left:8px;top:calc(100% + 10px);background:white;border:1px solid var(--line);border-radius:13px;max-width:calc(100vw - 32px);
   padding:6px;box-shadow:0 12px 32px #1c30431c;width:max-content}
 #lessons a{padding:12px 14px;gap:12px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:8px}
 #lessons span{font-size:12px;letter-spacing:1px}

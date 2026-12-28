@@ -36,25 +36,39 @@ for more detail. Each part links to the relevant page of Turing’s paper.
 Skip ahead a million digits, then reveal the next one. Try both predictions
 on the second pencil to see why each fails.
 
-Next, [Lesson 02 · The print queue](lessons/dist/02-job.html) introduces
+In [Lesson 02 · Turing’s second machine](lessons/dist/02-growing.html),
+fill the gap in the sequence. Watch the pencil use temporary marks to turn
+two ones into three. Run [the original ten rules](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=5)
+from blank paper, or jump straight to a group of ones.
+
+In [Lesson 03 · Emil Post’s worker](lessons/dist/03-post.html), change
+the number of marks. Follow the stamp one box at a time and predict
+where it will stop. The exercise demonstrates Post’s model with a program
+written for this lesson.
+
+The lesson numbers follow the two examples in [Turing’s paper](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=1)
+(received 28 May 1936), then [Post’s independent formulation](https://www.wolframscience.com/prizes/tm23/images/Post.pdf#page=2)
+(received 7 October 1936).
+
+The [print queue practice lab](lessons/dist/print-queue.html) introduces
 events and guards. Try starting a print job with the printer offline, then
-online. Use the playground to cancel it. **View code** on both pages shows
+online. Use the playground to cancel it. **View code** on each page shows
 the TypeScript and Rust examples alongside the rules.
 
-To build both pages from a fresh checkout, use the same toolchain as the
+To build the course from a fresh checkout, use the same toolchain as the
 [npm build](#build-and-verify-from-source).
 
 ```sh
 npm ci --prefix npm --ignore-scripts --no-audit
 node lessons/build.mjs
-node --test lessons/turing-machine.test.mjs
+node --test lessons/*.test.mjs
 ```
 
 Open `lessons/dist/index.html` in a browser. Each lesson embeds the Rust
-WebAssembly engine, browser bindings, rules, artwork and font. Both run
-offline. Keep the two lesson files together for the **Lessons** menu.
+WebAssembly engine, browser bindings, rules, artwork and font. All run
+offline. Keep the HTML files together for the **Lessons** menu.
 
-In Lesson 02 the printer stands in for the worker in the [job fixture](contracts/v1/fixtures/job.json).
+In the practice lab the printer stands in for the worker in the [job fixture](contracts/v1/fixtures/job.json).
 Select **View JSON** and **Save JSON**. To verify the exported history against
 the original Rust job model, run this from the repository root.
 

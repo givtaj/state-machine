@@ -1,0 +1,123 @@
+<header class="prologue post-hero">
+  <div class="introduction">
+    <div class="kicker"><span>Lesson 03</span> 1936</div>
+    <h1>Emil Post’s worker</h1>
+    <p>Can you add one without counting? Emil Post imagined a worker who can see just one box at a time.</p>
+  </div>
+  <div class="post-sum" aria-label="Three marks become four">
+    <div><div class="post-line" aria-hidden="true"><i></i><i></i><i></i></div>3 marks</div>
+    <svg class="icon"><use href="#arrow"/></svg>
+    <div><div class="post-line" aria-hidden="true"><i></i><i></i><i></i><i class="post-new"></i></div>4 marks</div>
+  </div>
+</header>
+
+<section class="post-stage" aria-label="Add one mark">
+  <div class="post-workbench">
+    <div class="post-toolbar">
+      <div class="post-picker" role="group" aria-label="Starting marks">
+        Starting marks
+        <button id="post-less" aria-label="Remove one starting mark">−</button>
+        <output id="post-total">3</output>
+        <button id="post-more" aria-label="Add one starting mark">+</button>
+      </div>
+      <button id="post-reset"><svg class="icon"><use href="#rotate"/></svg>Start over</button>
+    </div>
+    <div class="post-track" id="post-track" aria-hidden="true">
+      <div class="post-rail"></div>
+      <svg id="post-head" viewBox="0 0 120 148" fill="none" stroke="#394037" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <defs>
+          <linearGradient id="post-sage" x2=".28" y2="1">
+            <stop stop-color="#b5c3a9"/><stop offset="1" stop-color="#7e9785"/>
+          </linearGradient>
+          <linearGradient id="post-brass">
+            <stop stop-color="#ad7640"/><stop offset=".25" stop-color="#ffdf91"/><stop offset=".52" stop-color="#e4b75c"/><stop offset="1" stop-color="#a26432"/>
+          </linearGradient>
+          <linearGradient id="post-metal">
+            <stop stop-color="#757b72"/><stop offset=".29" stop-color="#eeefdb"/><stop offset=".56" stop-color="#c1c5b8"/><stop offset="1" stop-color="#76796f"/>
+          </linearGradient>
+          <g id="post-screw"><circle r="4" fill="url(#post-metal)" stroke-width="1.5"/><path d="m-2 -2 4 4" stroke-width="1.3"/></g>
+        </defs>
+        <g fill="url(#post-metal)">
+          <rect x="4" y="46" width="112" height="27" rx="4"/>
+          <rect x="11" y="31" width="98" height="55" rx="8"/>
+        </g>
+        <g class="post-piston">
+          <rect x="49" y="79" width="22" height="47" fill="url(#post-metal)"/>
+          <path d="M37 121h46l7 9v8H30v-8Z" fill="#d46841"/>
+          <rect x="40" y="117" width="40" height="9" rx="3" fill="url(#post-brass)"/>
+          <path d="M31 134H89" stroke="#ef9b6f" stroke-width="3"/>
+          <rect x="36" y="138" width="48" height="6" rx="2" fill="#434a3c"/>
+        </g>
+        <g fill="url(#post-brass)">
+          <rect x="50" y="12" width="20" height="24" rx="4"/>
+          <rect x="38" y="91" width="44" height="17" rx="5"/>
+          <rect x="42" y="107" width="36" height="6" rx="2"/>
+        </g>
+        <path d="M43 97h34M43 102h34" stroke="#9e7034" stroke-width="1.6"/>
+        <rect x="37" y="3" width="46" height="15" rx="7" fill="#be5436"/>
+        <path d="M43 7h30" stroke="#f59e70" stroke-width="3"/>
+        <rect x="16" y="25" width="88" height="71" rx="12" fill="#58695a"/>
+        <rect x="16" y="21" width="88" height="68" rx="12" fill="url(#post-sage)"/>
+        <path d="M20 42v-9q0-8 9-8h62q9 0 9 8v9" stroke="#ced9c2" stroke-width="2.5"/>
+        <use href="#post-screw" x="27" y="33"/><use href="#post-screw" x="93" y="33"/>
+        <use href="#post-screw" x="27" y="77"/><use href="#post-screw" x="93" y="77"/>
+        <circle cx="60" cy="56" r="25" fill="url(#post-brass)"/>
+        <circle cx="60" cy="56" r="19.5" fill="#3c4841"/>
+        <circle cx="60" cy="56" r="14" id="post-lamp" fill="#f3c562"/>
+        <path d="M51 53q2-6 8-6" stroke="#fff9dc" stroke-width="3.6"/>
+      </svg>
+      <div class="post-line" id="post-boxes"></div>
+    </div>
+    <p id="post-story" role="status"></p>
+  </div>
+  <div class="post-plan">
+    <div class="kicker">Our four instructions</div>
+    <ol id="post-rules">
+      <li><b>1</b><span>Look</span><small>Mark? Go to 2. Empty? Go to 3.</small></li>
+      <li><b>2</b><span>Move right</span><small>Back to 1.</small></li>
+      <li><b>3</b><span>Add a mark</span><small>Go to 4.</small></li>
+      <li><b>4</b><span>Stop</span></li>
+    </ol>
+    <div class="post-controls">
+      <button class="go" id="post-play"><svg class="icon"><use href="#play"/></svg>Play</button>
+      <button id="post-back" aria-label="Back one instruction"><svg class="icon"><use href="#left"/></svg>Back</button>
+      <button id="post-step">One step<svg class="icon"><use href="#step"/></svg></button>
+    </div>
+  </div>
+</section>
+<div class="post-notes">
+  <details>
+    <summary><svg class="icon"><use href="#book"/></svg>Post’s five actions <svg class="icon"><use href="#down"/></svg></summary>
+    <div class="post-acts">
+      <span><b>←</b>Move left</span><span><b>→</b>Move right</span><span><b>?</b>Look</span>
+      <span><b>│</b>Mark</span><span><b>□</b>Erase</span>
+    </div>
+    <p>Post gave his worker an endless row of boxes and a fixed list of numbered instructions. An instruction can also tell the worker to stop. The number it’s following is its <strong>state</strong>.</p>
+    <p>Our stamp illustrates the worker. We wrote the four instructions above to demonstrate how it could add one.</p>
+  </details>
+  <details>
+    <summary>Why 1936? <svg class="icon"><use href="#down"/></svg></summary>
+    <p>Post and Turing independently asked how far you could get by following fixed rules. The journal received Post’s paper on October 7, 1936. The editor noted that Post worked independently of Turing.</p>
+    <a target="_blank" rel="noreferrer" href="https://www.wolframscience.com/prizes/tm23/images/Post.pdf#page=2">Read Post’s paper, pp. 103–104 <svg class="icon"><use href="#external"/></svg></a>
+  </details>
+</div>
+
+<section class="post-quiz" aria-labelledby="post-quiz-title">
+  <div>
+    <div class="kicker">Your turn</div>
+    <h2 id="post-quiz-title">Where will it stop?</h2>
+    <p>The worker starts on the left. Pick the box it will mark.</p>
+  </div>
+  <div class="post-guess">
+    <div class="post-line" id="post-puzzle" role="group" aria-label="Choose a box"></div>
+    <div class="post-feedback">
+      <p role="status" id="post-guess-note"></p>
+      <button id="post-again" hidden>Try another <svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+<footer class="next-lesson">
+  <a href="02-growing.html"><svg class="icon"><use href="#left"/></svg>Lesson 02</a>
+  <a href="print-queue.html"><span>Practice lab</span>The print queue <svg class="icon"><use href="#arrow"/></svg></a>
+</footer>
+<noscript>Enable JavaScript to run this interactive lesson.</noscript>

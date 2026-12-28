@@ -41,6 +41,7 @@ function render(path, fields) {
 
 const commonStyle = read('lesson.css').replace('fonts/dm-sans.woff2',
   'data:font/woff2;base64,' + readFileSync('fonts/dm-sans.woff2').toString('base64'))
+const pencil = read('pencil.svg').trimEnd()
 
 function lesson(file, { title, content, style = '', model, examples, controller }) {
   const page = render('shell.html', {
@@ -68,6 +69,7 @@ lesson('01-turing.html', {
   content: render('turing.html', {
     PORTRAIT: photo('turing-1936.jpg'),
     MACHINE: photo('davey-2012.jpg'),
+    PENCIL: pencil,
     INSTRUMENTS: read('proof-instruments.svg'),
   }),
   style: ['turing.css', 'turing-proof.css', 'turing-experiments.css'].map(read).join('\n'),
@@ -75,8 +77,28 @@ lesson('01-turing.html', {
   examples: 'turing-examples.js',
   controller: ['turing-proof.js', 'turing-experiments.js', 'turing.js'],
 })
-lesson('02-job.html', {
-  title: 'The print queue · Lesson 02',
+lesson('02-growing.html', {
+  title: 'Turing’s second machine · Lesson 02',
+  content: render('growing.html', {
+    PORTRAIT: photo('turing-1936.jpg'),
+    DRAWING: read('tape-drawing.svg'),
+    PENCIL: pencil,
+  }),
+  style: read('turing.css') + '\n' + read('growing.css'),
+  model: read('growing-machine.js'),
+  examples: 'growing-examples.js',
+  controller: 'growing.js',
+})
+lesson('03-post.html', {
+  title: 'Emil Post’s worker · Lesson 03',
+  content: read('post.html'),
+  style: read('turing.css') + '\n' + read('post.css'),
+  model: read('post-machine.js'),
+  examples: 'post-examples.js',
+  controller: 'post.js',
+})
+lesson('print-queue.html', {
+  title: 'The print queue · Practice lab',
   content: render('page.html', { ART: read('art.svg') }),
   model: `window.jobDefinition = ${json('../npm/rules/job.json')}
 window.jobTrace = ${json('../contracts/v1/fixtures/job.json')}`,
@@ -85,7 +107,7 @@ window.jobTrace = ${json('../contracts/v1/fixtures/job.json')}`,
 })
 
 // Start the course at Lesson 01 and keep older print-job bookmarks working.
-for (const [alias, file] of [['index.html', '01-turing.html'], ['01-job.html', '02-job.html']]) {
+for (const [alias, file] of [['index.html', '01-turing.html'], ['01-job.html', 'print-queue.html'], ['02-job.html', 'print-queue.html']]) {
   writeFileSync('dist/' + alias, `<!doctype html><meta charset="utf-8"><title>State Machine</title>
 <meta http-equiv="refresh" content="0;url=${file}"><a href="${file}">Open lesson</a>\n`)
 }

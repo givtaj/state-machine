@@ -1,7 +1,8 @@
-# Photographs in Lesson 01
+# Photographs in Lessons 01 and 02
 
-Both JPEGs are included unchanged in the offline HTML. The page shows credits
-and the full images when a reader selects either photograph.
+Lesson 01 includes both JPEGs unchanged in the offline HTML. Lesson 02
+reuses the portrait alongside an original drawing of the tape mechanism.
+Select a photograph to see it in full with credits.
 
 - [Alan Turing at Princeton University, 1936](https://commons.wikimedia.org/wiki/File:Alan_Turing_(1912-1954)_in_1936_at_Princeton_University_(b%26w).jpg).
   Unknown photographer, Princeton University Archives. Wikimedia Commons lists

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" role="img"
+     aria-label="Two reels feed a strip of paper beneath a pen. A red x sits between a 1 and the next 0.">
+  <defs>
+    <linearGradient id="td-sage" x2=".28" y2="1">
+      <stop stop-color="#becdb5"/><stop offset="1" stop-color="#839e8d"/>
+    </linearGradient>
+    <linearGradient id="td-ivory" x2=".75" y2="1">
+      <stop stop-color="#fffff8"/><stop offset=".48" stop-color="#eae7d8"/><stop offset="1" stop-color="#b5b6a8"/>
+    </linearGradient>
+    <linearGradient id="td-brass" x2=".5" y2="1">
+      <stop stop-color="#ffebb2"/><stop offset=".48" stop-color="#e9b367"/><stop offset="1" stop-color="#ac7136"/>
+    </linearGradient>
+    <linearGradient id="td-clay" x2=".2" y2="1">
+      <stop stop-color="#efac7b"/><stop offset=".45" stop-color="#df8556"/><stop offset="1" stop-color="#c05a37"/>
+    </linearGradient>
+    <linearGradient id="td-steel">
+      <stop stop-color="#969e94"/><stop offset=".27" stop-color="#fffff3"/><stop offset=".65" stop-color="#c5c6b7"/><stop offset="1" stop-color="#81887c"/>
+    </linearGradient>
+    <linearGradient id="td-paper">
+      <stop stop-color="#d5cdaf"/><stop offset=".04" stop-color="#fffdf3"/><stop offset=".95" stop-color="#fffdf3"/><stop offset="1" stop-color="#d5cdaf"/>
+    </linearGradient>
+    <g id="td-screw" stroke="#424739" stroke-width="1.5">
+      <circle r="4.3" fill="url(#td-ivory)"/><path d="M-2 2 2-2"/>
+    </g>
+    <g id="td-spoke">
+      <path d="M-13-49Q0-53 13-49Q20-47 17-40L12-28Q11-25 7-25H-7Q-11-25-12-28L-17-40Q-20-47-13-49Z" fill="#435147" stroke-width="2"/>
+      <path d="M-13-46Q0-50 13-46Q16-45 16-43Q0-48-16-43Q-16-45-13-46" fill="#303832" stroke="none"/>
+      <path d="M-15-39Q0-44 15-39M-13-34Q0-38 13-34" fill="none" stroke="#819081" stroke-width="1.2"/>
+      <path d="M-12-26Q-11-23-7-23H7Q11-23 12-26" fill="none" stroke="#fffdf3" stroke-width="1.4"/>
+    </g>
+    <g id="td-reel" stroke="#353e36" stroke-width="2.8">
+      <circle cy="5" r="63" fill="#7a8275"/>
+      <circle r="63" fill="url(#td-ivory)"/>
+      <circle r="59" stroke="#fffdf1" stroke-width="2" fill="none"/>
+      <circle r="55" fill="url(#td-sage)" stroke-width="1.7"/>
+      <path d="M-52 0a52 52 0 0 1 98-24" fill="none" stroke="#dce5d2" stroke-width="1.8"/>
+      <use href="#td-spoke"/><use href="#td-spoke" transform="rotate(60)"/>
+      <use href="#td-spoke" transform="rotate(120)"/><use href="#td-spoke" transform="rotate(180)"/>
+      <use href="#td-spoke" transform="rotate(240)"/><use href="#td-spoke" transform="rotate(300)"/>
+      <circle r="19" fill="#56695a" stroke-width="1.8"/>
+      <circle r="15" fill="url(#td-brass)" stroke-width="2"/>
+      <path d="M-11-5Q-7-13 3-12" fill="none" stroke="#fff0b8" stroke-width="2"/>
+      <circle r="8" fill="#6f5336" stroke-width="1.6"/>
+      <path d="M-5 0H5" stroke="#ecd6aa" stroke-width="2.8"/>
+    </g>
+    <g id="td-roller" stroke="#343d35" stroke-width="2.3">
+      <rect x="-9" y="115" width="18" height="84" rx="8" fill="#586b5c"/>
+      <rect x="-6" y="122" width="12" height="68" rx="4" fill="url(#td-steel)"/>
+      <rect x="-11" y="126" width="22" height="10" rx="3" fill="url(#td-brass)"/>
+      <rect x="-11" y="181" width="22" height="10" rx="3" fill="url(#td-brass)"/>
+    </g>
+    <path id="td-zero" d="M2-13C-10-15-12 11-2 13C10 16 11-13 1-13"/>
+    <path id="td-one" d="M-6-6Q-1-8 3-13L2 13"/>
+    <g id="td-vents" fill="none" stroke="#3b493d" stroke-width="4">
+      <path d="M0 0v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="260" cy="216" rx="235" ry="9" fill="#463722" opacity=".14"/>
+    <rect x="57" y="195" width="48" height="24" rx="5" fill="#383f36"/>
+    <rect x="415" y="195" width="48" height="24" rx="5" fill="#383f36"/>
+    <g stroke="#323d35" stroke-width="2.8">
+      <rect x="33" y="68" width="454" height="143" rx="19" fill="#546857"/>
+      <rect x="33" y="61" width="454" height="143" rx="19" fill="url(#td-sage)"/>
+      <path d="M38 116V81Q38 66 54 66H466Q482 66 482 81V116" fill="none" stroke="#dfe8d4" stroke-width="3"/>
+      <rect x="50" y="88" width="420" height="65" rx="16" fill="#435046"/>
+      <path d="M40 43Q14 71 14 112V151M480 43Q506 71 506 112V151" fill="none" stroke-width="6"/>
+      <path d="M40 43Q14 71 14 112V151M480 43Q506 71 506 112V151" fill="none" stroke-width="2.5" stroke="#e9e4ca"/>
+    </g>
+    <use href="#td-reel" transform="translate(95 70) rotate(-12)"/>
+    <use href="#td-reel" transform="translate(425 70) rotate(15)"/>
+    <use href="#td-screw" x="49" y="193"/><use href="#td-screw" x="471" y="193"/>
+    <use href="#td-vents" x="125" y="190"/><use href="#td-vents" x="341" y="190"/>
+    <g stroke="#323d35" stroke-width="2.4">
+      <rect x="175" y="45" width="170" height="71" rx="11" fill="#5b6d5e"/>
+      <rect x="175" y="39" width="170" height="71" rx="11" fill="url(#td-ivory)"/>
+      <path d="M181 54V51Q181 44 188 44H332Q339 44 339 51V54" stroke="#fffff8" fill="none"/>
+      <rect x="167" y="67" width="186" height="14" rx="4" fill="#a4aca0"/>
+      <path d="M171 71H349" stroke="#fffff4" stroke-width="3"/>
+    </g>
+    <use href="#td-screw" x="187" y="53"/><use href="#td-screw" x="333" y="53"/>
+    <use href="#td-screw" x="187" y="96"/><use href="#td-screw" x="333" y="96"/>
+    <g stroke="#573c2b" stroke-width="2.6">
+      <rect x="247" y="9" width="26" height="107" rx="6" fill="url(#td-steel)"/>
+      <rect x="243" y="8" width="34" height="12" rx="4" fill="url(#td-brass)"/>
+      <path d="M248 12H271" stroke="#fff0bd"/>
+      <rect x="204" y="32" width="112" height="82" rx="16" fill="#994730"/>
+      <rect x="204" y="26" width="112" height="82" rx="16" fill="url(#td-clay)"/>
+      <path d="M210 46V42Q210 32 221 32H298Q310 32 310 42V46" stroke="#ffd0a4" stroke-width="3" fill="none"/>
+      <rect x="217" y="44" width="86" height="29" rx="6" fill="#713e2d" stroke-width="1.9"/>
+      <rect x="220" y="47" width="80" height="23" rx="4" fill="#3b4b40" stroke-width="1.6"/>
+      <circle cx="235" cy="58.5" r="6.5" fill="#b3d791" stroke="#2b372d"/>
+      <path d="M232 57L234 55" stroke="#faffe6" stroke-width="2.6"/>
+      <path d="M253 54V63M262 54V63M271 54V63M280 54V63M289 54V63" stroke="#a7bba4" stroke-width="3.6"/>
+      <path d="M248 96H272V118L260 138 248 118Z" fill="url(#td-steel)"/>
+      <path d="M254 128L260 138 266 128Z" fill="#364036" stroke="#364036"/>
+      <rect x="240" y="85" width="40" height="17" rx="4" fill="url(#td-brass)"/>
+      <path d="M246 89H273" stroke="#ffedb5"/>
+    </g>
+    <use href="#td-screw" x="222" y="93"/><use href="#td-screw" x="298" y="93"/>
+    <rect x="22" y="142" width="476" height="41" rx="3" fill="#beb9a0" stroke="#3b3e31" stroke-width="2"/>
+    <rect x="22" y="138" width="476" height="41" rx="3" fill="url(#td-paper)" stroke="#4a4537" stroke-width="2.3"/>
+    <path d="M40 139v39m40-39v39m40-39v39m40-39v39m40-39v39m40-39v39m40-39v39m40-39v39m40-39v39m40-39v39m40-39v39m40-39v39" stroke="#bdb8a2" stroke-width="1.5"/>
+    <rect x="240" y="138" width="40" height="41" fill="#ffe9a8" stroke="#dc912e" stroke-width="2.6"/>
+    <g transform="translate(0 158)" stroke="#343839" stroke-width="3.6" fill="none">
+      <use href="#td-zero" x="60"/><use href="#td-zero" x="140"/><use href="#td-one" x="220"/>
+      <path d="M251-9Q259-3 269 10M268-10Q261 0 251 9" stroke="#af4329" stroke-width="4.5"/>
+      <use href="#td-zero" x="300"/><use href="#td-one" x="380"/>
+    </g>
+    <path d="M252 197L260 187 268 197Z" fill="#384b3c"/>
+    <use href="#td-roller" x="24"/><use href="#td-roller" x="496"/>
+  </g>
+</svg>

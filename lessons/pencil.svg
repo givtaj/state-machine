@@ -1,0 +1,12 @@
+<g id="pencil-drawing" transform="rotate(32)" stroke="#503c2f" stroke-linejoin="round" stroke-width="1.25">
+              <path d="M0 0-9-24H9Z" fill="#eed0a6"/>
+              <path d="M0 0 3-8H-3Z" fill="#273231" stroke="#273231"/>
+              <path d="M-9-24v-81H9v81l-5 3-4-3-4 3Z" fill="#f3b84e"/>
+              <path d="M-8.3-101v77l4.3 2.4V-101" stroke="none" fill="#ffe19b"/>
+              <path d="M4-101v79l4.3-2.4V-101" stroke="none" fill="#cd842a"/>
+              <path d="M-9-106v-9q0-5 5-5h8q5 0 5 5v9Z" fill="#d77b68"/>
+              <path d="M-6-110v-6h10" stroke="#f4b39b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M-9-108H9v14H-9z" fill="#adafa9"/>
+              <path d="M-5-107v12" stroke="#e8e8db" stroke-width="4"/>
+              <path d="M-8-104H8m-16 6H8" stroke="#69716b"/>
+            </g>

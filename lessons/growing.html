@@ -1,0 +1,134 @@
+<header class="prologue growing-hero">
+  <div class="introduction">
+    <div class="kicker"><span>Lesson 02</span> 1936 <a href="#example">Try it <svg class="icon"><use href="#down"/></svg></a></div>
+    <h1>Turing’s second machine</h1>
+    <p>Remember the empty squares between the digits? In his second example, Alan Turing used them to give the pencil a memory.</p>
+    <a class="paper-link" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=5" rel="noreferrer" target="_blank">Example II, page 234 <svg class="icon"><use href="#external"/></svg></a>
+  </div>
+  <div class="photos">
+    <figure>
+      <button class="enlarge" id="portrait" aria-label="Enlarge photograph of Alan Turing">
+        <img src="<!--PORTRAIT-->" width="559" height="745" alt="Alan Turing at Princeton in 1936">
+        <svg class="icon"><use href="#external"/></svg>
+      </button>
+      <figcaption>Alan Turing, 1936</figcaption>
+    </figure>
+    <figure>
+      <button class="enlarge" id="drawing" aria-label="Look closer at the paper mechanism">
+        <!--DRAWING-->
+        <svg class="icon"><use href="#external"/></svg>
+      </button>
+      <figcaption>A temporary mark between digits</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="exercise" id="example" aria-labelledby="prompt">
+  <div class="activity">
+    <div class="lesson-copy" aria-live="polite">
+      <div class="kicker">Your turn</div>
+      <h2 id="prompt">Which strip fits?</h2>
+      <p id="explain">Look at the ones between each pair of zeros.</p>
+    </div>
+    <div class="writing">
+      <button id="retry" class="little"><svg class="icon"><use href="#rotate"/></svg>Start over</button>
+      <div id="riddle" role="img"></div>
+      <div class="riddle-labels" aria-hidden="true"><span>One</span><span>Two</span><span id="guess-count">?</span></div>
+    </div>
+    <div class="buttons">
+      <div id="guesses" role="group" aria-label="Choose the missing strip" aria-describedby="riddle">
+        <button aria-label="One 1">1</button>
+        <button aria-label="Two 1s">11</button>
+        <button aria-label="Three 1s">111</button>
+      </div>
+      <button id="watch" class="go" hidden>Watch how <svg class="icon"><use href="#play"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs><!--PENCIL--></defs></svg>
+<section class="memory" id="memory" aria-labelledby="memory-title">
+  <div class="section-title">
+    <h2 id="memory-title">How the pencil remembers</h2>
+    <button class="little" id="again"><svg class="icon"><use href="#rotate"/></svg>Restart</button>
+  </div>
+  <div class="sheet">
+    <div class="stationery">
+      <div class="toolbar">
+        <div class="kicker" id="frame-count"></div>
+        <button id="replay" class="little"><svg class="icon"><use href="#history"/></svg>Replay step</button>
+      </div>
+      <h3 id="frame-title"></h3>
+      <div class="memory-area" role="img" id="memory-picture">
+        <div class="paper-line" id="guide-tape" aria-hidden="true"></div>
+        <svg class="pencil" id="writer" aria-hidden="true" viewBox="-12 -118 89 122"><use href="#pencil-drawing"/></svg>
+        <svg class="trail" aria-hidden="true" viewBox="0 0 1500 165" preserveAspectRatio="none">
+          <defs><marker id="trail-end" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="24" refX="15" refY="11" orient="auto"><path d="M2 2L15 11L2 20" fill="none" stroke="#ad4426" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <path id="arc" fill="none" stroke="#ad4426" stroke-width="3.7" stroke-dasharray="10 10" stroke-linecap="round" marker-end="url(#trail-end)"/>
+        </svg>
+        <div class="group-labels" aria-hidden="true"><span>Last group</span><span>New group</span></div>
+      </div>
+    </div>
+    <div class="memory-actions">
+      <button class="little" id="prev" aria-label="Previous step"><svg class="icon"><use href="#left"/></svg>Back</button>
+      <p id="frame-caption" role="status"></p>
+      <div><button id="auto" class="little"></button><button id="advance" class="go"></button></div>
+    </div>
+  </div>
+  <details id="more" class="expand">
+    <summary><svg class="icon"><use href="#book"/></svg>Explain this step <svg class="icon"><use href="#down"/></svg></summary>
+    <p id="frame-note"></p>
+  </details>
+</section>
+
+<section id="original-run" aria-labelledby="run-title">
+  <div class="section-title">
+    <h2 id="run-title">Run it from blank paper</h2>
+    <button id="rewind" class="little"><svg class="icon"><use href="#rotate"/></svg>Start over</button>
+  </div>
+  <div class="sheet">
+    <div class="stationery machine-stage">
+      <div class="toolbar">
+        <span class="kicker" id="move-count"></span>
+        <label class="pace">Speed <select id="pace"><option value="900">Slow</option><option value="420" selected>Normal</option><option value="90">Fast</option></select></label>
+      </div>
+      <div class="scan-window">
+        <div id="scan-tape" class="paper-line" role="img"></div>
+        <div class="reader" aria-hidden="true">
+          <svg viewBox="0 0 100 48">
+            <rect x="7" y="5" width="86" height="34" rx="8" fill="#6b7567" stroke="#343e34" stroke-width="2"/>
+            <rect x="7" y="2" width="86" height="31" rx="7" fill="#a5bba0" stroke="#343e34" stroke-width="2"/>
+            <path d="M13 7H87" stroke="#e2ead7" stroke-width="2"/><path d="M35 32L50 46L65 32Z" fill="#ce5a34" stroke="#583d2d" stroke-width="2"/>
+            <g stroke="#364134" stroke-width="2" fill="#e1dfc7"><circle cx="18" cy="18" r="4"/><circle cx="82" cy="18" r="4"/><path d="M15 18h6m58 0h6M34 12v11m8-11v11m8-11v11m8-11v11m8-11v11"/></g>
+          </svg>
+        </div>
+      </div>
+      <div id="instruction" aria-live="off"><span id="state"></span><svg class="icon"><use href="#arrow"/></svg><span id="operation"></span></div>
+    </div>
+    <div class="run-actions">
+      <div class="outlet"><span>Digits</span><output id="sequence" aria-live="off"></output></div>
+      <div>
+        <button id="undo" class="little" aria-label="Undo one rule"><svg class="icon"><use href="#left"/></svg>Back</button>
+        <button id="tick" class="little"><svg class="icon"><use href="#step"/></svg>One step</button>
+        <button id="run" class="go"></button>
+      </div>
+    </div>
+    <div class="shortcuts" role="group" aria-label="Jump to a finished group"><span>Jump to</span></div>
+  </div>
+  <details class="expand" id="table">
+    <summary><svg class="icon"><use href="#book"/></svg>See the ten rules <svg class="icon"><use href="#down"/></svg></summary>
+    <p>The highlighted rule runs next. The two ə marks tell the pencil where the paper starts. Only 0 and 1 count as digits.</p>
+    <table><thead><tr><th>State</th><th>Reads</th><th>Action</th><th>Next</th></tr></thead><tbody id="growing-rows"></tbody></table>
+    <a class="paper-link" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=6" target="_blank" rel="noreferrer">Compare the first moves on page 235 <svg class="icon"><use href="#external"/></svg></a>
+  </details>
+</section>
+
+<footer class="next-lesson">
+  <details id="credits">
+    <summary>History and credits <svg class="icon"><use href="#down"/></svg></summary>
+    <p>Lesson 1 and Lesson 2 follow Examples I and II in section 3 of Turing’s paper. The journal received it on <a target="_blank" rel="noreferrer" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=1">28 May 1936</a>. Emil Post independently described a related model in a paper received on <a target="_blank" rel="noreferrer" href="https://www.wolframscience.com/prizes/tm23/images/Post.pdf#page=2">7 October 1936</a>.</p>
+    <p id="portrait-credit"><a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1912-1954)_in_1936_at_Princeton_University_(b%26w).jpg">Alan Turing at Princeton, 1936</a>. Unknown photographer, Princeton University Archives. Public domain in the US. The reel mechanism is a modern illustration.</p>
+  </details>
+  <a href="03-post.html"><span>Lesson 03</span> Emil Post’s worker <svg class="icon"><use href="#arrow"/></svg></a>
+</footer>
+<noscript>Enable JavaScript to run this interactive lesson.</noscript>
