@@ -1,0 +1,289 @@
+<header class="prologue">
+  <div class="introduction">
+    <div class="kicker"><span>Lesson 01</span> 1936 <a href="#example">Try it <svg class="icon"><use href="#down"/></svg></a></div>
+    <h1>Turing’s paper machine</h1>
+    <p>Imagine writing 0, 1, 0, 1 all day. Could you teach a pencil to do it for you?</p>
+    <p>In 1936, Alan Turing imagined a machine that writes on a strip of paper. Let’s try his first example.</p>
+  </div>
+  <div class="photos">
+    <figure>
+      <button class="enlarge" aria-label="Enlarge photograph of Alan Turing">
+        <img src="<!--PORTRAIT-->" width="559" height="745" alt="Alan Turing in a suit and tie at Princeton in 1936">
+        <svg class="icon"><use href="#external"/></svg>
+      </button>
+      <figcaption>Alan Turing, 1936</figcaption>
+    </figure>
+    <figure>
+      <button class="enlarge" aria-label="Enlarge photograph of the working model">
+        <img src="<!--MACHINE-->" width="5066" height="3377" alt="Mike Davey’s working model with a reel of white tape, a mechanism to write on it and a control panel">
+        <svg class="icon"><use href="#external"/></svg>
+      </button>
+      <figcaption>Working model by Mike Davey, 2012 photo</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="exercise" id="example" aria-labelledby="prompt">
+  <div class="activity" data-scene="guess">
+    <div class="lesson-copy" aria-live="polite" aria-atomic="true">
+      <div class="kicker" id="chapter">Your turn</div>
+      <h2 id="prompt">What comes next?</h2>
+      <p id="explain">Zero and one take turns. What goes in the yellow box?</p>
+    </div>
+    <div class="writing">
+      <div class="pad" aria-hidden="true">
+        <div id="strip"></div>
+        <div id="pairs" hidden><span>First time</span><span>Second time</span></div>
+        <div id="pencil-tip">
+          <svg id="pencil" viewBox="-12 -118 89 122" xmlns="http://www.w3.org/2000/svg">
+            <g id="pencil-drawing" transform="rotate(32)" stroke="#503c2f" stroke-linejoin="round" stroke-width="1.25">
+              <path d="M0 0-9-24H9Z" fill="#eed0a6"/>
+              <path d="M0 0 3-8H-3Z" fill="#273231" stroke="#273231"/>
+              <path d="M-9-24v-81H9v81l-5 3-4-3-4 3Z" fill="#f3b84e"/>
+              <path d="M-8.3-101v77l4.3 2.4V-101" stroke="none" fill="#ffe19b"/>
+              <path d="M4-101v79l4.3-2.4V-101" stroke="none" fill="#cd842a"/>
+              <path d="M-9-106v-9q0-5 5-5h8q5 0 5 5v9Z" fill="#d77b68"/>
+              <path d="M-6-110v-6h10" stroke="#f4b39b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M-9-108H9v14H-9z" fill="#adafa9"/>
+              <path d="M-5-107v12" stroke="#e8e8db" stroke-width="4"/>
+              <path d="M-8-104H8m-16 6H8" stroke="#69716b"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div id="below" aria-hidden="true">
+        <div id="choices-label">Each number has a space after it.</div>
+        <ol id="moves" hidden></ol>
+      </div>
+      <span class="sr" id="paper-label"></span>
+    </div>
+    <div class="buttons">
+      <div id="choices" role="group" aria-label="Choose the missing number" aria-describedby="paper-label">
+        <button data-digit="0">0</button><button data-digit="1">1</button>
+      </div>
+      <button id="main-action" class="go" hidden></button>
+      <button id="single" hidden>One step</button>
+    </div>
+    <div class="transport" hidden>
+      <button id="restart"><svg class="icon"><use href="#rotate"/></svg>Start over</button>
+      <button id="undo"><svg class="icon"><use href="#left"/></svg>Back</button>
+      <label id="rates"><select id="speed" aria-label="Playback speed">
+        <option value="0.5">0.5×</option><option value="1" selected>1×</option>
+        <option value="2">2×</option><option value="4">4×</option>
+      </select><svg class="icon"><use href="#down"/></svg></label>
+    </div>
+  </div>
+  <div class="takeaway" id="takeaway" hidden>
+    <h3>How does the pencil know what’s next?</h3>
+    <p>See the dark box under the paper? It works like a bookmark. It keeps the pencil’s place in the four steps. We call that place the pencil’s <strong>state</strong>.</p>
+  </div>
+  <button id="show-rules" aria-expanded="false" aria-controls="original"><svg class="icon"><use href="#book"/></svg>See the four rules<svg class="icon"><use href="#down"/></svg></button>
+  <section id="original" aria-labelledby="rules-title" hidden>
+    <div>
+      <h3 id="rules-title">The pencil’s four steps</h3>
+      <p>After each step the pencil moves one box to the right. After step 4, it starts again at step 1.</p>
+      <p>Turing used letters to name the four steps. The machine remembers which step to do next. That’s its <strong>state</strong>.</p>
+      <a target="_blank" rel="noreferrer" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=4">Read the original table on page 233 <svg class="icon"><use href="#external"/></svg></a>
+    </div>
+    <table aria-label="Turing’s rules when the pencil reads a blank">
+      <thead><tr><th>Step</th><th>State</th><th>Action</th><th>Next state</th></tr></thead>
+      <tbody id="rules"></tbody>
+    </table>
+  </section>
+</section>
+<section class="history essay" id="why" aria-labelledby="question">
+  <div>
+    <div class="kicker"><span>The problem</span> 1928</div>
+    <h2 id="question">Could we build a calculator for logic?</h2>
+    <p>Imagine giving a calculator some facts and a conclusion. You ask it, “If these facts are true, must the conclusion be true too?”</p>
+    <p>Mathematicians asked whether one method could check <strong>every</strong> argument like this. It had to finish and give the right yes or no, even for the trickiest cases.</p>
+  </div>
+  <div class="cup-example">
+    <svg viewBox="0 0 118 160" aria-hidden="true">
+      <ellipse cx="60" cy="148" rx="56" ry="8" fill="#463722" opacity=".11"/>
+      <ellipse cx="53" cy="78" rx="39" ry="8" fill="#833f28" stroke="#674132" stroke-width="1.5"/>
+      <use href="#pencil-drawing" transform="translate(22 14) rotate(131) scale(.93)"/>
+      <use href="#pencil-drawing" transform="translate(55 4) rotate(151) scale(.94)"/>
+      <use href="#pencil-drawing" transform="translate(94 23) rotate(169) scale(.9)"/>
+      <g stroke="#674132" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M88 89C122 78 125 129 84 130L84 121C111 120 111 92 88 99Z" fill="#cb6c49"/>
+        <path d="M14 78C14 88 92 88 92 78L88 139C86 153 20 153 18 139Z" fill="#d77b56"/>
+        <path d="M24 89L27 134" stroke="#f3ab85" stroke-width="5" stroke-linecap="round"/>
+        <path d="M77 87L74 144Q86 143 87 138L91 81Q87 85 77 87" stroke="none" fill="#b05938"/>
+        <path d="M15 92Q51 103 91 92" fill="none" stroke="#fbe8c7" stroke-width="4"/>
+      </g>
+    </svg>
+    <div>
+      <h3>Every pencil in this cup is yellow.</h3>
+      <p>I take one from the cup. Must it be yellow?<br><strong>Yes.</strong> Every pencil in there is yellow.</p>
+      <p>I find a yellow pencil. Must it be from this cup?<br><strong>No.</strong> It could have come from another cup.</p>
+    </div>
+  </div>
+</section>
+<section class="history essay" aria-labelledby="digits-title">
+  <div>
+    <div class="kicker"><span>Turing’s idea</span> 1936</div>
+    <h2 id="digits-title">Why write zero and one?</h2>
+    <p>To find out if such a calculator was possible, Alan needed a precise way to describe a machine following rules. His first example was simple. Four instructions produce <strong>0&nbsp;1&nbsp;0&nbsp;1</strong> without any guessing.</p>
+    <p>Now use those rules as facts. <strong>Will the pencil ever write a 0?</strong></p>
+    <p>We can say yes before it even moves. It starts at step 1, and step 1 says “write 0.”</p>
+  </div>
+  <div class="comparison">
+    <h3>What if we change the rules?</h3>
+    <p>These two pencils started the same way. Will either one ever write a 0?</p>
+    <div id="two-pencils" aria-live="polite" aria-atomic="true">
+      <div class="sample">
+        <span>Pencil A</span>
+        <div class="sample-tape" role="img" data-next="0"></div>
+        <p hidden><strong>Yes.</strong> Its rule says to write a zero after four ones.</p>
+      </div>
+      <div class="sample">
+        <span>Pencil B</span>
+        <div class="sample-tape" role="img" data-next="1"></div>
+        <p hidden><strong>No.</strong> Its only rule is to keep writing ones.</p>
+      </div>
+    </div>
+    <button id="reveal" class="go" aria-expanded="false" aria-controls="two-pencils">Reveal both rules</button>
+  </div>
+</section>
+<section id="proof" aria-labelledby="proof-title">
+  <!--INSTRUMENTS-->
+  <div class="proof-heading">
+    <h2 id="proof-title">How Turing proved it</h2>
+    <a id="proof-source" target="_blank" rel="noreferrer" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=18"><span id="proof-page">Turing’s paper, p. 247</span> <svg class="icon"><use href="#external"/></svg></a>
+  </div>
+  <nav class="proof-chapters" aria-label="Parts of Turing’s proof">
+    <button>1. The copier</button>
+    <button>2. The puzzle</button>
+    <button>3. One zero</button>
+    <button>4. Logic</button>
+  </nav>
+  <div class="proof-frame">
+    <div class="proof-board">
+      <div class="proof-top">
+        <span class="kicker" id="proof-count"></span>
+        <button id="proof-replay"><svg class="icon"><use href="#rotate"/></svg>Replay step</button>
+      </div>
+      <h3 id="proof-step" aria-live="polite"></h3>
+      <div id="proof-art"></div>
+    </div>
+    <div class="proof-controls">
+      <button id="proof-back" aria-label="Previous proof step"><svg class="icon"><use href="#left"/></svg>Back</button>
+      <p id="proof-caption" role="status"></p>
+      <div class="proof-actions">
+        <button id="proof-next" class="go"></button>
+        <button id="proof-other" hidden>Try No</button>
+      </div>
+    </div>
+  </div>
+  <div class="proof-notes">
+    <details id="proof-help">
+      <summary><svg class="icon"><use href="#book"/></svg>Explain this step<svg class="icon"><use href="#down"/></svg></summary>
+      <p id="proof-copy"></p>
+    </details>
+    <button id="proof-reset"><svg class="icon"><use href="#back"/></svg>Restart proof</button>
+  </div>
+</section>
+<section class="history conclusion" id="limits" aria-label="Two ways to look for a zero">
+  <section aria-labelledby="wait-title">
+    <div class="kicker">Try waiting</div>
+    <h2 id="wait-title">Will a zero ever appear?</h2>
+    <div class="experiment">
+      <div id="long-run" aria-hidden="true">
+        <div class="digit-counter">Digits written<span id="digits-written">4</span></div>
+        <div class="paper-window"><div id="moving-paper"></div><div id="next-digit">?</div></div>
+        <svg class="take-up" viewBox="0 0 146 146">
+          <defs>
+            <linearGradient id="spool-rim" x2="0.85" y2="1">
+              <stop stop-color="#f8f6e8"/><stop offset=".48" stop-color="#d0cfc2"/><stop offset="1" stop-color="#a09e91"/>
+            </linearGradient>
+            <g id="spool-hole">
+              <path d="M-21-46Q0-56 21-46Q25-44 22-38L13-24Q11-21 7-22Q0-24-7-22Q-11-21-13-24L-22-38Q-25-44-21-46Z" fill="#454941" stroke="#31352f" stroke-width="1.5"/>
+              <path d="M-17-40Q0-47 17-40M-14-35Q0-40 14-35M-11-30Q0-34 11-30" fill="none" stroke="#777c6e"/>
+            </g>
+          </defs>
+          <circle cx="73" cy="76" r="68" fill="#75766d" stroke="#464940" stroke-width="1.5"/>
+          <circle cx="73" cy="71" r="68" fill="url(#spool-rim)" stroke="#464940" stroke-width="1.5"/>
+          <circle cx="73" cy="71" r="62" fill="none" stroke="#fffdf3" stroke-width="3"/>
+          <circle cx="73" cy="71" r="58" fill="#e5e3d7" stroke="#96968a"/>
+          <g transform="translate(73 71)">
+            <g id="spinning-reel">
+              <use href="#spool-hole"/><use href="#spool-hole" transform="rotate(60)"/>
+              <use href="#spool-hole" transform="rotate(120)"/><use href="#spool-hole" transform="rotate(180)"/>
+              <use href="#spool-hole" transform="rotate(240)"/><use href="#spool-hole" transform="rotate(300)"/>
+              <circle r="16" fill="#bd5533" stroke="#693721" stroke-width="1.6"/>
+              <circle r="8" fill="#fbdaa4" stroke="#693721" stroke-width="1.6"/>
+              <path d="M-5 0H5" stroke="#693721" stroke-width="2.5"/>
+            </g>
+          </g>
+        </svg>
+        <svg class="waiting-pen" viewBox="-12 -118 89 122"><use href="#pencil-drawing"/></svg>
+      </div>
+      <button class="go" id="fast-forward">
+        <svg class="icon" aria-hidden="true"><use href="#step"/></svg>
+        <span>Skip to a million</span>
+      </button>
+      <p class="experiment-feedback" id="wait-result" role="status">Four ones. No zero yet.</p>
+    </div>
+  </section>
+  <section aria-labelledby="guess-title">
+    <div class="kicker"><span>Try predicting</span> Modern example</div>
+    <h2 id="guess-title">Will this pencil write a zero?</h2>
+    <div class="experiment" id="prediction">
+      <div class="prediction-board" role="group" aria-labelledby="guess-title">
+        <div class="prediction-label">Your guess</div>
+        <div class="prediction-label">The pencil writes</div>
+        <div class="keypad" aria-hidden="true"></div>
+        <button data-guess="yes" aria-pressed="false">Yes</button>
+        <button data-guess="no" aria-pressed="false">No</button>
+        <div class="prediction-path" data-path="yes" aria-hidden="true">
+          <svg viewBox="0 0 56 24"><path d="M2 12H51m-9-9 9 9-9 9"/></svg>
+          <div class="prediction-tape" id="ones-tape"></div>
+          <svg class="miss" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="m12 12 12 12m0-12L12 24"/></svg>
+        </div>
+        <div class="prediction-path" data-path="no" aria-hidden="true">
+          <svg viewBox="0 0 56 24"><path d="M2 12H51m-9-9 9 9-9 9"/></svg>
+          <div class="prediction-tape" id="zero-tape"></div>
+          <svg class="miss" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="m12 12 12 12m0-12L12 24"/></svg>
+        </div>
+      </div>
+      <button id="clear-guess" disabled><svg class="icon"><use href="#rotate"/></svg>Reset guesses</button>
+      <p class="experiment-feedback" id="guess-result" role="status">Pick Yes or No. The pencil does the opposite.</p>
+    </div>
+  </section>
+  <div class="verdict-line">
+    <svg viewBox="0 0 68 70" aria-hidden="true">
+      <g transform="rotate(-8 32 35)" stroke="#383e36" stroke-width="1.7">
+        <rect x="11" y="6" width="44" height="60" rx="6" fill="#85877e"/>
+        <rect x="11" y="3" width="44" height="59" rx="6" fill="#ebeadc"/>
+        <rect x="17" y="10" width="32" height="13" rx="2" fill="#bdd0ba"/>
+        <path d="M37 18v-5m6 5v-5" stroke-linecap="round"/>
+        <path d="M18 31h30m-30 10h30m-30 10h30" stroke-width="6" stroke-dasharray="7 4" stroke-linecap="butt"/>
+      </g>
+      <circle cx="52" cy="51" r="14" fill="#a83d21" stroke="#f9f8f4" stroke-width="2.5"/>
+      <path d="m47 46 10 10M57 46 47 56" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div><h3>Could a logic calculator be right every time?</h3>
+      <p><strong>No.</strong> It would have to predict this pencil correctly, too.</p>
+    </div>
+  </div>
+  <details id="more-history">
+    <summary>How the trick works <svg class="icon"><use href="#down"/></svg></summary>
+    <p>Imagine a machine that asks a perfect predictor about its own rules. If the predictor says yes, the machine writes only ones. If it says no, the machine writes a zero. Either answer makes the prediction wrong.</p>
+    <p>Turing could turn any machine’s rules into a logic question. “Do these rules guarantee a zero?” A calculator that solved every such question would be that impossible predictor. This pencil trick is a modern illustration of the idea.</p>
+  </details>
+  <details id="paper">
+    <summary>The original problem and Turing’s paper <svg class="icon"><use href="#down"/></svg></summary>
+    <p>In 1928, David Hilbert and Wilhelm Ackermann asked for a method to decide whether any statement in first-order logic is true in every interpretation. This is the <a target="_blank" rel="noreferrer" href="https://plato.stanford.edu/entries/turing-machine/">decision problem</a>. Our cup and pencils are illustrations for this lesson.</p>
+    <p>In his 1936 paper, Turing introduced the alternating digits in <a target="_blank" rel="noreferrer" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=4">section 3</a>. He proved the limit on predicting a zero in <a target="_blank" rel="noreferrer" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=19">section 8</a> and used it to answer the decision problem in <a target="_blank" rel="noreferrer" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=30">section 11</a>.</p>
+  </details>
+</section>
+<footer class="next-lesson">
+  <details id="credits">
+    <summary>Photo credits <svg class="icon"><use href="#down"/></svg></summary>
+    <p id="portrait-credit"><a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1912-1954)_in_1936_at_Princeton_University_(b%26w).jpg">Alan Turing at Princeton University</a>, 1936. Unknown photographer, Princeton University Archives. Public domain in the US.</p>
+    <p id="machine-credit"><a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Turing_Machine_Model_Davey_2012.jpg">Turing Machine Model Davey 2012</a>. Photo by Rocky Acosta, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The photo shows <a target="_blank" rel="noreferrer" href="https://aturingmachine.com/">Mike Davey’s physical model</a> exhibited at Harvard.</p>
+  </details>
+  <a href="02-job.html"><span>Lesson 02</span> The print queue <svg class="icon"><use href="#arrow"/></svg></a>
+</footer>
+<noscript>Enable JavaScript to run this interactive lesson.</noscript>

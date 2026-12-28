@@ -6,6 +6,62 @@ Publication is disabled. See the [standalone example](README.crate.md) for a
 complete application that uses the SDK. Node.js users can start with the
 [private npm package](npm/README.md).
 
+## Interactive lessons
+
+Start with [Lesson 01 · Turing’s paper machine](lessons/dist/01-turing.html).
+Pick the missing number in `0 1 0 ?`. Choose **Watch the pencil** or
+**One step at a time** to see how four moves copy your pattern.
+The pencil pauses after the first pair. Choose **Do it again** to see
+the same four moves make the next pair. **Back** undoes a move.
+
+Open **See the four rules** to compare the highlighted instruction with
+[the original table from 1936, §3, Example I, p. 233](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=4).
+The Rust SDK controls the four states. The lesson tracks the tape and pencil
+position separately. Both [photographs and their credits](lessons/photos/README.md)
+are included offline.
+
+In [the story behind the pencil](lessons/dist/01-turing.html#why),
+compare two pencils that both start with four 1s. **Reveal both rules**
+shows how asking whether a 0 will ever appear connects the example to
+Turing’s question about the limits of mechanical reasoning.
+
+[Walk through Turing’s proof](lessons/dist/01-turing.html#proof) in 14
+illustrated steps. Pick a strip to test, then follow each digit through
+the copier. Try both predictions at step 5. At step 11, switch between
+**Two zeros** and **Endless zeros** to see when the helper writes.
+Use **Replay step** to watch the movement again or **Explain this step**
+for more detail. Each part links to the relevant page of Turing’s paper.
+
+[Try the two closing experiments](lessons/dist/01-turing.html#limits).
+Skip ahead a million digits, then reveal the next one. Try both predictions
+on the second pencil to see why each fails.
+
+Next, [Lesson 02 · The print queue](lessons/dist/02-job.html) introduces
+events and guards. Try starting a print job with the printer offline, then
+online. Use the playground to cancel it. **View code** on both pages shows
+the TypeScript and Rust examples alongside the rules.
+
+To build both pages from a fresh checkout, use the same toolchain as the
+[npm build](#build-and-verify-from-source).
+
+```sh
+npm ci --prefix npm --ignore-scripts --no-audit
+node lessons/build.mjs
+node --test lessons/turing-machine.test.mjs
+```
+
+Open `lessons/dist/index.html` in a browser. Each lesson embeds the Rust
+WebAssembly engine, browser bindings, rules, artwork and font. Both run
+offline. Keep the two lesson files together for the **Lessons** menu.
+
+In Lesson 02 the printer stands in for the worker in the [job fixture](contracts/v1/fixtures/job.json).
+Select **View JSON** and **Save JSON**. To verify the exported history against
+the original Rust job model, run this from the repository root.
+
+```sh
+cargo run --locked -p state-machine-json -- "$HOME/Downloads/job-trace.json"
+```
+
 ## Run the job example
 
 ```sh

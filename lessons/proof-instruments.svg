@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="instrument-sage" x2="0.35" y2="1">
+      <stop stop-color="#b3c4ad"/><stop offset="1" stop-color="#839e8d"/>
+    </linearGradient>
+    <linearGradient id="instrument-clay" x2="0.25" y2="1">
+      <stop stop-color="#efac7b"/><stop offset=".45" stop-color="#df8556"/><stop offset="1" stop-color="#ce6c43"/>
+    </linearGradient>
+    <linearGradient id="instrument-metal" x2=".8" y2="1">
+      <stop stop-color="#fffff8"/><stop offset=".5" stop-color="#e0dfd4"/><stop offset="1" stop-color="#b8b8ab"/>
+    </linearGradient>
+    <linearGradient id="instrument-ivory" x2="0" y2="1">
+      <stop stop-color="#fffdf3"/><stop offset="1" stop-color="#e2decc"/>
+    </linearGradient>
+    <g id="instrument-screw" stroke="#424739" stroke-width="1.25">
+      <circle r="3.1" fill="#dddccc"/><path d="M-1.6 1.6 1.6-1.6"/>
+    </g>
+    <g id="instrument-feet" fill="#393c33">
+      <rect x="22" y="115" width="22" height="11" rx="3"/>
+      <rect x="116" y="115" width="22" height="11" rx="3"/>
+    </g>
+    <symbol id="instrument-checker" viewBox="0 0 160 140">
+      <ellipse cx="80" cy="126" rx="73" ry="6.5" fill="#463722" opacity=".14"/>
+      <use href="#instrument-feet"/>
+      <g stroke="#323d35" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M44 21V13Q44 6 51 6H109Q116 6 116 13V21H108V15Q108 13 106 13H54Q52 13 52 15V21Z" fill="#58695c"/>
+        <rect x="8" y="21" width="144" height="100" rx="12" fill="#506357"/>
+        <rect x="8" y="17" width="144" height="98" rx="12" fill="url(#instrument-sage)"/>
+        <path d="M12 30Q12 21 21 21H139Q148 21 148 30" fill="none" stroke="#d4dfca" stroke-width="2"/>
+        <rect x="25" y="29" width="110" height="59" rx="9" fill="#4a554b"/>
+        <rect x="29" y="33" width="102" height="51" rx="6" fill="#fff5d9" stroke-width="1.4"/>
+        <path d="M38 78a42 42 0 0 1 84 0" fill="none" stroke="#dad1b8" stroke-width="4"/>
+        <path d="M38 78a42 42 0 0 1 21-36.4" fill="none" stroke="#d57350" stroke-width="4"/>
+        <path d="M101 41.6A42 42 0 0 1 122 78" fill="none" stroke="#6b9476" stroke-width="4"/>
+        <path d="M38 78h8m-6.57-10.87 4.83 1.29M43.63 57l6.93 4M50.3 48.3l3.54 3.54M59 41.63l4 6.93M69.13 37.43l1.29 4.83M80 36v8m10.87-6.57-1.29 4.83M101 41.63l-4 6.93m12.7-.26-3.54 3.54M116.37 57l-6.93 4m11.13 6.13-4.83 1.29M122 78h-8" stroke-width="2" fill="none"/>
+        <g transform="translate(0 101)">
+          <circle cx="35" r="7" fill="#b34b30"/><circle cx="57" r="7" fill="#78b778"/>
+          <path d="M32 0q0-3 3-3m19 3q0-3 3-3" stroke="#fff4d4" fill="none" stroke-linecap="round"/>
+          <path d="M84-4v8m8-8v8m8-8v8m8-8v8m8-8v8m8-8v8" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+      </g>
+      <use href="#instrument-screw" x="17" y="28"/><use href="#instrument-screw" x="143" y="28"/>
+      <use href="#instrument-screw" x="17" y="104"/><use href="#instrument-screw" x="143" y="104"/>
+    </symbol>
+
+    <g id="instrument-reel" stroke="#3b4039" stroke-width="1.8">
+      <circle cy="3" r="32" fill="#888d80"/>
+      <circle r="32" fill="url(#instrument-metal)"/>
+      <circle r="28.8" fill="none" stroke="#fffef0" stroke-width="1.3"/>
+      <g fill="#4b5149" stroke-width="1.3">
+        <circle cy="-18" r="7.5"/><circle cx="17.1" cy="-5.56" r="7.5"/>
+        <circle cx="10.58" cy="14.56" r="7.5"/><circle cx="-10.58" cy="14.56" r="7.5"/>
+        <circle cx="-17.1" cy="-5.56" r="7.5"/>
+      </g>
+      <circle r="6.8" fill="#c45c36"/><circle r="3" fill="#f3d9a9" stroke-width="1.3"/>
+    </g>
+    <symbol id="instrument-copier" viewBox="0 0 160 140">
+      <ellipse cx="80" cy="126" rx="74" ry="7" fill="#463722" opacity=".14"/>
+      <use href="#instrument-feet"/>
+      <g stroke="#56392d" stroke-width="2.2" stroke-linejoin="round">
+        <rect x="8" y="30" width="144" height="91" rx="12" fill="#9c4b31"/>
+        <rect x="8" y="24" width="144" height="91" rx="12" fill="url(#instrument-clay)"/>
+        <path d="M12 42V36Q12 28 20 28H140Q148 28 148 36V42" stroke="#ffca99" stroke-width="2" fill="none"/>
+        <path d="M16 40 14 67Q14 74 25 75L60 81H100L135 75Q146 74 146 67L144 40" fill="none" stroke="#413d33" stroke-width="3.5"/>
+        <circle cx="21" cy="68" r="5.2" fill="#f0ddba"/><circle cx="139" cy="68" r="5.2" fill="#f0ddba"/>
+        <rect x="62" y="68" width="36" height="15" rx="4" fill="#63675c"/>
+        <path d="M68 73h24" stroke="#aeaf9f" stroke-linecap="round"/>
+        <rect x="37" y="89" width="86" height="14" rx="6" fill="#823f2b"/>
+        <path d="M44 96H116" stroke="#352e26" stroke-width="6" stroke-linecap="round"/>
+        <path d="M50 96H110L116 132 108 129 100 133 92 130 84 134 76 130 68 133 60 129 52 132Z" fill="url(#instrument-ivory)" stroke-width="1.8"/>
+        <path d="M51 99h59" stroke="#dfd5be" stroke-width="4"/>
+        <path d="M63 101v29m12-29v28m12-28v29m12-29 1 30" stroke="#bcb49e" stroke-width="1"/>
+        <path d="M57 105v20m48-20 1 20" fill="none" stroke="#8e8d7e" stroke-width="3" stroke-dasharray="3 4"/>
+        <circle cx="24" cy="96" r="7" fill="#4b5249"/><path d="m24 96 3-4" stroke="#eee1bd"/>
+        <circle cx="136" cy="96" r="6" fill="#ffce72"/>
+      </g>
+    </symbol>
+
+    <g id="instrument-key" stroke="#383e36" stroke-width="1.4">
+      <rect width="20" height="14" rx="3.5" fill="#323830"/>
+      <rect y="-2.5" width="20" height="13" rx="3.5" fill="currentColor"/>
+      <path d="M4 0h12" stroke="white" opacity=".45"/>
+    </g>
+    <symbol id="instrument-calculator" viewBox="0 0 160 140">
+      <ellipse cx="80" cy="130" rx="62" ry="6" fill="#463722" opacity=".14"/>
+      <g stroke="#383e36" stroke-width="2.2">
+        <rect x="23" y="11" width="114" height="119" rx="12" fill="#a5a795"/>
+        <rect x="23" y="5" width="114" height="119" rx="12" fill="url(#instrument-ivory)"/>
+        <rect x="33" y="14" width="94" height="30" rx="5" fill="#39493d"/>
+        <path d="M37 18H123V21" stroke="#27362c" fill="none"/>
+        <path d="M40 23h21m-21 5h11" stroke="#829581" opacity=".7"/>
+        <path d="M33 50h94" stroke="#b6b3a5" stroke-width="1.5"/>
+        <g color="#68786a">
+          <use href="#instrument-key" x="34" y="58"/><use href="#instrument-key" x="58" y="58"/><use href="#instrument-key" x="82" y="58"/>
+          <use href="#instrument-key" x="34" y="79"/><use href="#instrument-key" x="58" y="79"/><use href="#instrument-key" x="82" y="79"/>
+          <use href="#instrument-key" x="34" y="100"/><use href="#instrument-key" x="58" y="100"/><use href="#instrument-key" x="82" y="100"/>
+        </g>
+        <use href="#instrument-key" x="106" y="58" color="#e7ae4d"/>
+        <rect x="106" y="80" width="20" height="34" rx="4" fill="#813d29" stroke-width="1.6"/>
+        <rect x="106" y="76" width="20" height="34" rx="4" fill="#d5744b" stroke-width="1.6"/>
+        <path d="M111 90h10m-10 6h10" stroke="#fff9de" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <symbol id="instrument-lens" viewBox="0 0 160 140">
+      <ellipse cx="85" cy="130" rx="66" ry="6" fill="#463722" opacity=".14"/>
+      <g stroke="#3b4039" stroke-width="2.4" stroke-linejoin="round">
+        <g transform="translate(65 56) rotate(-45)">
+          <rect x="-7" y="43" width="14" height="23" fill="url(#instrument-metal)"/>
+          <rect x="-12" y="60" width="24" height="44" rx="8" fill="#46574c"/>
+          <path d="M-6 68v28" fill="none" stroke="#718379" stroke-linecap="round" stroke-width="4"/>
+          <rect x="-13" y="58" width="26" height="11" rx="3" fill="#e3b266"/>
+          <path d="M-8 61H6" stroke="#fff1c0" stroke-linecap="round"/>
+        </g>
+        <circle cx="65" cy="59" r="50" fill="#808373"/>
+        <circle cx="65" cy="56" r="50" fill="url(#instrument-metal)"/>
+        <circle cx="65" cy="56" r="43" fill="#d0dfd6"/>
+        <circle cx="66" cy="58" r="40" fill="#f3f6e8" stroke="none"/>
+        <path d="M29 51Q32 29 55 21M82 89q13-7 16-21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M67 31C46 30 43 79 63 81C83 83 86 31 67 31Z" fill="none" stroke-width="5"/>
+      </g>
+    </symbol>
+
+    <symbol id="instrument-rules" viewBox="0 0 160 140">
+      <ellipse cx="77" cy="127" rx="60" ry="7.5" fill="#463722" opacity=".12"/>
+      <g stroke="#635c49" stroke-width="1.9" stroke-linejoin="round">
+        <rect x="30" y="16" width="93" height="111" rx="4" transform="rotate(6 76 71)" fill="#d0c8b3"/>
+        <rect x="26" y="15" width="93" height="111" rx="4" fill="#f2e8d2"/>
+        <g transform="rotate(-6 68 67)">
+          <rect x="19" y="11" width="96" height="111" rx="4" fill="#fffdf3"/>
+          <path d="M39 25H98" stroke="#d5cdba" stroke-width="2"/>
+          <path d="M31 33V17a6 6 0 0 1 12 0v12a3.5 3.5 0 0 1-7 0V17" transform="translate(0 -7)" fill="none" stroke="#7d8174" stroke-linecap="round" stroke-width="2.4"/>
+          <g stroke-linecap="round" stroke-width="3.5" fill="none">
+            <path d="M32 42l4 4 8-10m-12 26 4 4 8-10m-12 26 4 4 8-10" stroke="#547b60"/>
+            <path d="M54 43h46M54 63h38M54 83h45M54 103h19" stroke="#8d8a77"/>
+          </g>
+          <rect x="33" y="98" width="10" height="10" rx="2" fill="none" stroke="#9e9989"/>
+        </g>
+      </g>
+      <use href="#pencil-drawing" transform="translate(84 118) scale(1.02)"/>
+    </symbol>
+  </defs>
+</svg>
