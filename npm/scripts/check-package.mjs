@@ -25,6 +25,7 @@ try {
   assert.deepEqual(files, [
     'README.md', 'package.json', 'dist/index.js', 'dist/index.d.ts', 'dist/adapter.js',
     'dist/adapter.d.ts', 'dist/machine.cjs', 'dist/machine_bg.wasm', 'dist/LICENSE-MIT',
+    'dist/THIRD_PARTY_NOTICES.txt',
   ].sort())
   const archive = join(output, pack.filename)
   const sha256 = createHash('sha256').update(readFileSync(archive)).digest('hex')
@@ -33,6 +34,7 @@ try {
   const installed = join(fresh, 'node_modules/@givtaj/state-machine')
   const manifest = JSON.parse(readFileSync(join(installed, 'package.json')))
   assert.equal(manifest.private, true)
+  assert.equal(manifest.license, 'MIT')
   assert.equal(manifest.version, pack.version)
   assert.deepEqual(manifest.dependencies ?? {}, {})
   for (const file of files) {

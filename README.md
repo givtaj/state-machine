@@ -1,62 +1,40 @@
-# State machine
+# State Machine
 
-A dependency-free Rust SDK for embedding business rules in an application.
-The package is `givtaj-state-machine` and the Rust import is `state_machine`.
-Publication is disabled. See the [standalone example](README.crate.md) for a
-complete application that uses the SDK. Node.js users can start with the
-[private npm package](npm/README.md).
+[**Start Lesson 1**](https://givtaj.github.io/state-machine/) · [Turing’s proof](https://givtaj.github.io/state-machine/01-turing.html#proof) · [Print queue lab](https://givtaj.github.io/state-machine/print-queue.html) · [Rust SDK](#rust-sdk)
+
+Can a machine predict what every other machine will do? Try both answers when the copier finds itself on the list.
+
+[![Step 5 of Turing’s proof. A copier reads its own instructions and asks you to predict whether it will keep writing.](docs/screenshots/turing.png)](https://givtaj.github.io/state-machine/01-turing.html#proof)
 
 ## Interactive lessons
 
-Start with [Lesson 01 · Turing’s paper machine](lessons/dist/01-turing.html).
-Pick the missing number in `0 1 0 ?`. Choose **Watch the pencil** or
-**One step at a time** to see how four moves copy your pattern.
-The pencil pauses after the first pair. Choose **Do it again** to see
-the same four moves make the next pair. **Back** undoes a move.
+**[01 · Turing’s paper machine](https://givtaj.github.io/state-machine/01-turing.html)**
 
-Open **See the four rules** to compare the highlighted instruction with
-[the original table from 1936, §3, Example I, p. 233](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=4).
-The Rust SDK controls the four states. The lesson tracks the tape and pencil
-position separately. Both [photographs and their credits](lessons/photos/README.md)
-are included offline.
+Finish the pattern `0 1 0 ?`, then watch a pencil follow four rules. Explore
+[why Turing chose this problem](https://givtaj.github.io/state-machine/01-turing.html#why),
+try the [14-step proof](https://givtaj.github.io/state-machine/01-turing.html#proof)
+and [test a prediction](https://givtaj.github.io/state-machine/01-turing.html#limits).
 
-In [the story behind the pencil](lessons/dist/01-turing.html#why),
-compare two pencils that both start with four 1s. **Reveal both rules**
-shows how asking whether a 0 will ever appear connects the example to
-Turing’s question about the limits of mechanical reasoning.
+| [02 · Turing’s second machine](https://givtaj.github.io/state-machine/02-growing.html) | [03 · Emil Post’s worker](https://givtaj.github.io/state-machine/03-post.html) |
+| --- | --- |
+| [![The pencil erases a temporary mark and adds a digit.](docs/screenshots/growing.png)](https://givtaj.github.io/state-machine/02-growing.html#memory) | [![Post’s worker inspects a row of boxes with three marks.](docs/screenshots/post.png)](https://givtaj.github.io/state-machine/03-post.html) |
+| Watch the pencil turn two ones into three. Run [Turing’s ten rules](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=5) from blank paper. | Add one without counting. Move the stamp one box at a time and predict where it will stop. |
 
-[Walk through Turing’s proof](lessons/dist/01-turing.html#proof) in 14
-illustrated steps. Pick a strip to test, then follow each digit through
-the copier. Try both predictions at step 5. At step 11, switch between
-**Two zeros** and **Endless zeros** to see when the helper writes.
-Use **Replay step** to watch the movement again or **Explain this step**
-for more detail. Each part links to the relevant page of Turing’s paper.
+The first two lessons follow Examples I and II in [Turing’s 1936 paper](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=4).
+The third uses a program written for this course to demonstrate [Post’s independent model](https://www.wolframscience.com/prizes/tm23/images/Post.pdf#page=2).
 
-[Try the two closing experiments](lessons/dist/01-turing.html#limits).
-Skip ahead a million digits, then reveal the next one. Try both predictions
-on the second pencil to see why each fails.
+**[Practice lab · The print queue](https://givtaj.github.io/state-machine/print-queue.html)**
 
-In [Lesson 02 · Turing’s second machine](lessons/dist/02-growing.html),
-fill the gap in the sequence. Watch the pencil use temporary marks to turn
-two ones into three. Run [the original ten rules](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=5)
-from blank paper, or jump straight to a group of ones.
+Try starting a job with the printer offline, then online. Save the history
+as JSON and [replay it in Rust](#replay-a-json-trace).
 
-In [Lesson 03 · Emil Post’s worker](lessons/dist/03-post.html), change
-the number of marks. Follow the stamp one box at a time and predict
-where it will stop. The exercise demonstrates Post’s model with a program
-written for this lesson.
+Every lesson runs in the browser. **View code** shows the TypeScript and Rust
+examples alongside the rules.
 
-The lesson numbers follow the two examples in [Turing’s paper](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=1)
-(received 28 May 1936), then [Post’s independent formulation](https://www.wolframscience.com/prizes/tm23/images/Post.pdf#page=2)
-(received 7 October 1936).
+### Run the lessons offline
 
-The [print queue practice lab](lessons/dist/print-queue.html) introduces
-events and guards. Try starting a print job with the printer offline, then
-online. Use the playground to cancel it. **View code** on each page shows
-the TypeScript and Rust examples alongside the rules.
-
-To build the course from a fresh checkout, use the same toolchain as the
-[npm build](#build-and-verify-from-source).
+With [the build tools](#build-and-verify-from-source) installed, run these
+commands at the repository root.
 
 ```sh
 npm ci --prefix npm --ignore-scripts --no-audit
@@ -64,17 +42,17 @@ node lessons/build.mjs
 node --test lessons/*.test.mjs
 ```
 
-Open `lessons/dist/index.html` in a browser. Each lesson embeds the Rust
-WebAssembly engine, browser bindings, rules, artwork and font. All run
-offline. Keep the HTML files together for the **Lessons** menu.
+Open `lessons/dist/index.html`. Each page embeds its WebAssembly engine, artwork
+and fonts. Keep the HTML files together so the **Lessons** menu works.
+[GitHub Actions](.github/workflows/pages.yml) builds and tests the same pages
+on each push to `main` and deploys only `lessons/dist` to GitHub Pages.
 
-In the practice lab the printer stands in for the worker in the [job fixture](contracts/v1/fixtures/job.json).
-Select **View JSON** and **Save JSON**. To verify the exported history against
-the original Rust job model, run this from the repository root.
+## Rust SDK
 
-```sh
-cargo run --locked -p state-machine-json -- "$HOME/Downloads/job-trace.json"
-```
+Embed business rules with the dependency-free Rust library
+`givtaj-state-machine`. Import it as `state_machine`. See the
+[standalone Rust example](README.crate.md) or [Node.js bindings](npm/README.md).
+The source is public. Publishing to crates.io and npm is disabled.
 
 ## Run the job example
 
@@ -88,6 +66,8 @@ succeeds, the job finishes, and a late cancellation leaves it completed.
 See the [rules](examples/job/model.rs) and [console adapter](examples/job/main.rs).
 
 ## Replay a JSON trace
+
+In the [practice lab](https://givtaj.github.io/state-machine/print-queue.html), choose **View JSON** and **Save JSON**. To verify the exported history against the Rust job model, run `cargo run --locked -p state-machine-json -- "$HOME/Downloads/job-trace.json"`.
 
 From the repository root, verify both example histories against the Rust rules.
 
@@ -195,7 +175,7 @@ base revision, working tree status and input hashes. Before publication,
 confirm the registry name again and get explicit release approval. Keep
 `publish = false` until then. Rebuild and verify any changed release artifact.
 
-## Use the private npm package
+## Use the local npm package
 
 The [Node.js example](npm/README.md) defines a machine in data and uses
 `createMachine`, `preview`, `apply` and `free`. The [Rust rules engine](npm/engine/src/lib.rs)
@@ -242,10 +222,10 @@ manifest sets `private: true`, and the Rust crates disable publication.
 1. **Versioned contract.** The [v1 trace format](#replay-a-json-trace) includes
    round-trip and replay tests for jobs and document review.
 2. **Rust distribution.** The [local package candidate](#verify-the-rust-package)
-   has a SQLite consumer and a repeatable verification procedure. It stays private.
-3. **npm package.** The [private Node package](#use-the-private-npm-package)
+   has a SQLite consumer and a repeatable verification procedure. Registry publishing is disabled.
+3. **npm package.** The [local Node package](#use-the-local-npm-package)
    runs data-driven rules through WASM. TypeScript tests cover both WASM and
-   Node-API. Public distribution requires separate approval.
+   Node-API. The npm manifest keeps registry publishing disabled.
 4. **HTTP API.** Expose preview and apply for registered machines through
    OpenAPI. Require an expected revision and idempotency key for writes.
    Start with one service and one transactional store.
@@ -254,3 +234,10 @@ manifest sets `private: true`, and the Rust crates disable publication.
 6. **UI.** Render a diagram from explicit rule metadata, highlight current
    state, preview an event and show committed history in revision order.
    Keep guard evaluation in the core.
+
+## License and credits
+
+The original code, lessons and illustrations are available under the
+[MIT license](LICENSE-MIT), including the Rust SDK and Node.js wrapper.
+The [photographs](lessons/photos/README.md), [DM Sans font](lessons/fonts/OFL.txt)
+and [bundled third-party software](THIRD_PARTY_NOTICES.txt) have separate notices.

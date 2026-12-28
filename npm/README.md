@@ -1,12 +1,13 @@
 # @givtaj/state-machine
 
-Define a workflow as data and run it in Node.js. The private package includes
+Define a workflow as data and run it in Node.js. The local package includes
 the Rust engine compiled to WebAssembly, an ES module and TypeScript types.
 No Rust toolchain or runtime npm dependencies are needed in the consuming app.
 
 ## Try a ticket workflow
 
-Install the local archive in a Node 22 or newer application.
+Publication to npm is disabled. [Build the local archive](https://github.com/givtaj/state-machine#build-and-verify-from-source),
+then install it in a Node 22 or newer application.
 
 ```sh
 npm install --offline --ignore-scripts ./givtaj-state-machine-0.1.0.tgz
@@ -71,4 +72,5 @@ invalid_transition closed
   Use plain JSON data. Each machine owns its in-memory state. The caller
   handles storage, concurrency, authorization and side effects.
 
-The private wrapper includes the MIT-licensed Rust SDK. See `dist/LICENSE-MIT`.
+The wrapper and Rust SDK share the [MIT license](https://github.com/givtaj/state-machine/blob/main/LICENSE-MIT).
+The local archive includes `dist/LICENSE-MIT` and `dist/THIRD_PARTY_NOTICES.txt`.

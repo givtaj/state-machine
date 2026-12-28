@@ -23,6 +23,7 @@ switch (process.argv[2]) {
       '--target', 'nodejs', '--out-dir', 'dist', '--out-name', 'machine', '--no-typescript')
     renameSync('dist/machine.js', 'dist/machine.cjs')
     copyFileSync('../LICENSE-MIT', 'dist/LICENSE-MIT')
+    copyFileSync('../THIRD_PARTY_NOTICES.txt', 'dist/THIRD_PARTY_NOTICES.txt')
     break
   case 'native': {
     const library = {

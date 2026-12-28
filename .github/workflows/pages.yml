@@ -1,0 +1,68 @@
+name: Publish lessons
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.20.0'
+          package-manager-cache: false
+      - name: Install Rust and the matching WebAssembly tools
+        env:
+          RUST_VERSION: '1.99.1'
+          BINDGEN_VERSION: '0.2.125'
+          BINDGEN_SHA256: 21d81ef7414a0a585861a60ea4ae2b7970eccaed09d4a4e05f8bc4b159827dea
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target wasm32-unknown-unknown
+          echo "RUSTUP_TOOLCHAIN=$RUST_VERSION" >> "$GITHUB_ENV"
+          cd "$RUNNER_TEMP"
+          archive="wasm-bindgen-$BINDGEN_VERSION-x86_64-unknown-linux-musl"
+          curl --fail --location --retry 3 --output bindgen.tar.gz \
+            "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$BINDGEN_VERSION/$archive.tar.gz"
+          echo "$BINDGEN_SHA256  bindgen.tar.gz" | sha256sum --check
+          tar -xzf bindgen.tar.gz "$archive/wasm-bindgen"
+          echo "$RUNNER_TEMP/$archive" >> "$GITHUB_PATH"
+      - name: Build and test the offline lessons
+        run: |
+          npm ci --prefix npm --ignore-scripts --no-audit --no-fund
+          node lessons/build.mjs
+          node --test lessons/*.test.mjs
+      - name: Upload the static site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: lessons/dist
+
+  deploy:
+    needs: build
+    if: github.repository == 'givtaj/state-machine'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy lessons to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

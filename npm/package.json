@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Typed state transitions and guard checks for Node.js, backed by Rust",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },
   "types": "./dist/index.d.ts",
@@ -16,7 +16,8 @@
   "files": [
     "dist/index.js", "dist/index.d.ts",
     "dist/adapter.js", "dist/adapter.d.ts",
-    "dist/machine.cjs", "dist/machine_bg.wasm", "dist/LICENSE-MIT"
+    "dist/machine.cjs", "dist/machine_bg.wasm", "dist/LICENSE-MIT",
+    "dist/THIRD_PARTY_NOTICES.txt"
   ],
   "scripts": {
     "build": "node scripts/build.mjs wasm && tsc",

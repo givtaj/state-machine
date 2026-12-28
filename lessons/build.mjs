@@ -20,6 +20,7 @@ run(process.execPath, '../npm/node_modules/typescript/bin/tsc', '../npm/src/adap
 
 const bytes = readFileSync('target/machine_bg.wasm').toString('base64')
 const engine = `/*! ${read('../LICENSE-MIT')} */
+/*! ${read('../THIRD_PARTY_NOTICES.txt')} */
 (() => {
   const exports = {}
   ${read('target/adapter.js')}
@@ -42,11 +43,13 @@ function render(path, fields) {
 const commonStyle = read('lesson.css').replace('fonts/dm-sans.woff2',
   'data:font/woff2;base64,' + readFileSync('fonts/dm-sans.woff2').toString('base64'))
 const pencil = read('pencil.svg').trimEnd()
+const revision = process.env.GITHUB_SHA
+const provenance = /^[a-f0-9]{40}$/.test(revision ?? '') ? `<meta name="revision" content="${revision}">` : ''
 
 function lesson(file, { title, content, style = '', model, examples, controller }) {
   const page = render('shell.html', {
     TITLE: title,
-    STYLE: `<style>\n/*! ${read('fonts/OFL.txt')} */\n${commonStyle}\n${style}\n</style>`,
+    STYLE: `${provenance}<style>\n/*! ${read('fonts/OFL.txt')} */\n${commonStyle}\n${style}\n</style>`,
     CONTENT: content,
     ENGINE: script(engine) + script(model),
     RESOURCES: script(read('resources.js')),
