@@ -1,0 +1,17 @@
+{
+  "rules_version": "v1",
+  "machine": "document",
+  "machine_version": "v1",
+  "initial": "draft",
+  "states": ["draft", "in_review", "published"],
+  "rules": [
+    { "from": "draft", "event": "submit", "to": "in_review" },
+    { "from": "in_review", "event": "request_changes", "to": "draft" },
+    {
+      "from": "in_review",
+      "event": "approve",
+      "to": "published",
+      "guard": { "field": "independent_reviewer", "code": "self_approval" }
+    }
+  ]
+}

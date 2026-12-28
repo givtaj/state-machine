@@ -1,0 +1,18 @@
+{
+  "rules_version": "v1",
+  "machine": "job",
+  "machine_version": "v1",
+  "initial": "queued",
+  "states": ["queued", "running", "completed", "cancelled"],
+  "rules": [
+    {
+      "from": "queued",
+      "event": "start",
+      "to": "running",
+      "guard": { "field": "worker_available", "code": "no_worker" }
+    },
+    { "from": "running", "event": "finish", "to": "completed" },
+    { "from": "queued", "event": "cancel", "to": "cancelled" },
+    { "from": "running", "event": "cancel", "to": "cancelled" }
+  ]
+}

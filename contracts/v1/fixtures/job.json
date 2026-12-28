@@ -1,0 +1,28 @@
+{
+  "contract_version": "v1",
+  "machine": "job",
+  "machine_version": "v1",
+  "initial": "queued",
+  "attempts": [
+    {
+      "from": "queued",
+      "event": { "type": "start", "worker_available": false },
+      "outcome": { "type": "guard", "code": "no_worker" }
+    },
+    {
+      "from": "queued",
+      "event": { "type": "start", "worker_available": true },
+      "outcome": { "type": "transition", "to": "running" }
+    },
+    {
+      "from": "running",
+      "event": { "type": "finish" },
+      "outcome": { "type": "transition", "to": "completed" }
+    },
+    {
+      "from": "completed",
+      "event": { "type": "cancel" },
+      "outcome": { "type": "invalid_transition" }
+    }
+  ]
+}

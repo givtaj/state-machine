@@ -1,0 +1,38 @@
+{
+  "contract_version": "v1",
+  "machine": "document",
+  "machine_version": "v1",
+  "initial": "draft",
+  "attempts": [
+    {
+      "from": "draft",
+      "event": { "type": "submit" },
+      "outcome": { "type": "transition", "to": "in_review" }
+    },
+    {
+      "from": "in_review",
+      "event": { "type": "request_changes" },
+      "outcome": { "type": "transition", "to": "draft" }
+    },
+    {
+      "from": "draft",
+      "event": { "type": "submit" },
+      "outcome": { "type": "transition", "to": "in_review" }
+    },
+    {
+      "from": "in_review",
+      "event": { "type": "approve", "independent_reviewer": false },
+      "outcome": { "type": "guard", "code": "self_approval" }
+    },
+    {
+      "from": "in_review",
+      "event": { "type": "approve", "independent_reviewer": true },
+      "outcome": { "type": "transition", "to": "published" }
+    },
+    {
+      "from": "published",
+      "event": { "type": "approve", "independent_reviewer": false },
+      "outcome": { "type": "invalid_transition" }
+    }
+  ]
+}

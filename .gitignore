@@ -1,1 +1,4 @@
 /target
+/output/playwright/job/
+/output/playwright/turing/
+.DS_Store

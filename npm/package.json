@@ -1,0 +1,33 @@
+{
+  "name": "@givtaj/state-machine",
+  "version": "0.1.0",
+  "description": "Typed state transitions and guard checks for Node.js, backed by Rust",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js", "dist/index.d.ts",
+    "dist/adapter.js", "dist/adapter.d.ts",
+    "dist/machine.cjs", "dist/machine_bg.wasm", "dist/LICENSE-MIT"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs wasm && tsc",
+    "build:both": "npm run build && node scripts/build.mjs native",
+    "test": "npm run build:both && tsc --noEmit -p test && node --experimental-strip-types --test test/*.test.ts",
+    "compare": "node scripts/compare.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3"
+  }
+}

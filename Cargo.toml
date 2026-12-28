@@ -1,6 +1,25 @@
 [package]
-name = "state-machine"
+name = "givtaj-state-machine"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
 publish = false
-description = "Typed, deterministic state transitions"
+description = "Preview and apply typed Rust state transitions with explicit guard errors"
+license = "MIT"
+repository = "https://github.com/givtaj/state-machine"
+readme = "README.crate.md"
+keywords = ["state-machine", "fsm", "transitions"]
+include = [
+    "src/lib.rs",
+    "examples/job/main.rs",
+    "examples/job/model.rs",
+    "tests/job.rs",
+    "README.crate.md",
+    "LICENSE-MIT",
+]
+
+[lib]
+name = "state_machine"
+
+[workspace]
+members = ["adapters/json", "backends/sqlite"]

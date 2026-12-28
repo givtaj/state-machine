@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "State machine trace v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "machine", "machine_version", "initial", "attempts"],
+  "properties": {
+    "contract_version": { "const": "v1" },
+    "machine_version": { "const": "v1" },
+    "machine": { "type": "string" },
+    "initial": { "type": "string" },
+    "attempts": { "type": "array", "items": { "$ref": "#/$defs/attempt" } }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "machine": { "const": "job" },
+        "initial": { "$ref": "#/$defs/jobState" },
+        "attempts": { "type": "array", "items": { "$ref": "#/$defs/jobAttempt" } }
+      }
+    },
+    {
+      "properties": {
+        "machine": { "const": "document" },
+        "initial": { "$ref": "#/$defs/documentState" },
+        "attempts": { "type": "array", "items": { "$ref": "#/$defs/documentAttempt" } }
+      }
+    }
+  ],
+  "$defs": {
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "event", "outcome"],
+      "properties": {
+        "from": { "type": "string" },
+        "event": { "type": "object" },
+        "outcome": { "$ref": "#/$defs/outcome" }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": ["type", "to"],
+          "properties": {
+            "type": { "const": "transition" },
+            "to": { "type": "string" }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["type", "code"],
+          "properties": {
+            "type": { "const": "guard" },
+            "code": { "type": "string" }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": { "type": { "const": "invalid_transition" } }
+        }
+      ]
+    },
+    "jobState": { "enum": ["queued", "running", "completed", "cancelled"] },
+    "jobAttempt": {
+      "type": "object",
+      "properties": {
+        "from": { "$ref": "#/$defs/jobState" },
+        "event": {
+          "type": "object",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "required": ["type", "worker_available"],
+              "properties": {
+                "type": { "const": "start" },
+                "worker_available": { "type": "boolean" }
+              }
+            },
+            {
+              "additionalProperties": false,
+              "required": ["type"],
+              "properties": { "type": { "enum": ["finish", "cancel"] } }
+            }
+          ]
+        },
+        "outcome": {
+          "type": "object",
+          "properties": {
+            "to": { "$ref": "#/$defs/jobState" },
+            "code": { "const": "no_worker" }
+          }
+        }
+      }
+    },
+    "documentState": { "enum": ["draft", "in_review", "published"] },
+    "documentAttempt": {
+      "type": "object",
+      "properties": {
+        "from": { "$ref": "#/$defs/documentState" },
+        "event": {
+          "type": "object",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "required": ["type", "independent_reviewer"],
+              "properties": {
+                "type": { "const": "approve" },
+                "independent_reviewer": { "type": "boolean" }
+              }
+            },
+            {
+              "additionalProperties": false,
+              "required": ["type"],
+              "properties": { "type": { "enum": ["submit", "request_changes"] } }
+            }
+          ]
+        },
+        "outcome": {
+          "type": "object",
+          "properties": {
+            "to": { "$ref": "#/$defs/documentState" },
+            "code": { "const": "self_approval" }
+          }
+        }
+      }
+    }
+  }
+}

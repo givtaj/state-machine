@@ -28,7 +28,10 @@ use std::fmt;
 
 /// Rules for a compact state value. Keep I/O and side effects in the caller.
 pub trait State: Copy {
+    /// An action and all the facts needed to decide whether it is allowed.
     type Event;
+    /// Domain-specific reason a precondition failed. Use [std::convert::Infallible]
+    /// for machines without guards.
     type GuardError;
 
     /// Decide without committing. Equal inputs should always give equal results.
@@ -38,7 +41,9 @@ pub trait State: Copy {
 /// A disallowed event or an allowed event whose precondition failed.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Rejection<G> {
+    /// The current state does not accept this event.
     InvalidTransition,
+    /// The event is valid in this state, but a precondition failed.
     Guard(G),
 }
 
@@ -56,12 +61,21 @@ impl<G: fmt::Debug + fmt::Display> std::error::Error for Rejection<G> {}
 /// A successful change with the original event, ready for an adapter to record.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Transition<S, E> {
+    /// State before applying the event.
     pub from: S,
+    /// The original event, moved into the transition without cloning.
     pub event: E,
+    /// State after applying the event.
     pub to: S,
 }
 
-/// Commit one decision in memory. On rejection the state is unchanged.
+/// Commit one decision in memory.
+///
+/// # Errors
+///
+/// Returns the [Rejection] from [State::next] and leaves the state unchanged.
+/// This consumes the event even on rejection. To preview while retaining the
+/// event, call [State::next] directly.
 pub fn apply<S: State>(
     state: &mut S,
     event: S::Event,

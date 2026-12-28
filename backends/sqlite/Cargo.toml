@@ -1,0 +1,12 @@
+[package]
+name = "library-sqlite"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+givtaj-state-machine = { path = "../.." }
+rusqlite = { version = "0.39", features = ["bundled"] }
+
+[dev-dependencies]
+tempfile = "3"

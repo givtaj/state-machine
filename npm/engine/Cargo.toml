@@ -1,0 +1,10 @@
+[package]
+name = "machine-rules"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+givtaj-state-machine = { path = "../.." }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
