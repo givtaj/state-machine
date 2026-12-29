@@ -91,7 +91,7 @@
     paper: {
       title: 'The 1943 model',
       text: 'McCulloch and Pitts asked how a network of simple cells could carry out logic. Their ideal cells had a fixed threshold and a blocking input could veto a pulse. Here we use a threshold of two and show the response after each beat.',
-      url: 'https://www.cs.cmu.edu/~cdm/resources/McCullochPitts1943.pdf#page=4',
+      url: window.instrument.paper,
       link: 'Read the assumptions in the paper',
     },
     terms: {

@@ -78,7 +78,7 @@
     paper: {
       title: 'Shannon’s 1937 design',
       text: 'Claude Shannon used algebra to design circuits from switches. His MIT manuscript, signed in August 1937, gives this exact combination. He allowed a short delay for A and C. Here one key sends the pair. The lights show your progress.',
-      url: 'https://fab.cba.mit.edu/classes/862.16/notes/computation/Shannon-1937.pdf#page=56',
+      url: window.instrument.paper,
       link: 'Read the electric lock design, pp. 55–57',
     },
     terms: {

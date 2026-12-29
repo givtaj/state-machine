@@ -87,7 +87,7 @@
     paper: {
       title: 'Kleene’s 1951 report',
       text: 'Stephen Kleene showed that patterns built by choosing, joining and repeating can be recognized by finite machines, and vice versa. His 1951 report appeared in book form in 1956. The telegraph example and notation here are ours.',
-      url: 'https://www.cs.cmu.edu/~cdm/resources/Kleene1951.pdf',
+      url: window.instrument.paper,
       link: 'Read section 7 on regular events, p. 46',
     },
     terms: {

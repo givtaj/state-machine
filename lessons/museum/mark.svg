@@ -1,0 +1,6 @@
+<svg viewBox="0 0 42 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M8 9h18a7.5 7.5 0 1 1 0 15H12m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="8" cy="9" r="7" fill="currentColor"/>
+  <circle cx="34" cy="26.5" r="7.5" fill="var(--bar-paper,#f8f6ef)"/>
+  <circle cx="34" cy="26.5" r="5.6" fill="currentColor"/>
+</svg>

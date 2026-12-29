@@ -1,0 +1,55 @@
+/* Phosphor trace on a dark laboratory instrument. */
+:root{--ink:#172e29;--muted:#415850;--blue:#125342;--paper:#e6ebe0;--line:#a9bcab;--faint:#d8eed7;--field:#102d29;
+  --panel:#f8faef;--art-paper:#102b28;--art-ink:#e7f7d8;--art-copy:#c5ddca;--art-spot:#9ef3b5;
+  --bar-paper:#0b211f;--accent:var(--art-spot);--display-weight:500;--button-radius:4px}
+body{
+  background:#102b28;
+  --scope:linear-gradient(90deg,#7bd6aa17 1px,transparent 1px) center/30px 30px,
+    linear-gradient(#7bd6aa17 1px,transparent 1px) center/30px 30px,
+    radial-gradient(ellipse at 53% 45%,#1b4c3f,#112c28 84%)
+}
+.mast{color:var(--art-ink);border-color:#a6e3bc3b}.mast :focus-visible,.stage :focus-visible{outline-color:var(--art-spot)}
+.brand{font:500 17px/1.2 var(--display)}
+.prologue::before{background:linear-gradient(90deg,#0e2b27 0%,#0e2b2785 43%,transparent 80%),var(--scope)}
+.prologue h1{color:#e4ffdc;font-size:clamp(35px,3.8vw,52px);letter-spacing:-.059em;line-height:1.12}
+.prologue .kicker{font-family:var(--display)}
+.prologue .kicker>span::after{height:6px;border-radius:4px;box-shadow:0 0 9px #67fea6}
+.photos{padding:10px 10px 8px;gap:8px;background:#0b211f;border:1px solid #679382;border-radius:3px}
+.photos figcaption{font-size:12px;color:#cde2d7}
+.enlarge{border-radius:1px;outline:1px solid #b5d8c361}.enlarge .icon{border-radius:2px}
+.threshold{color:#b4edc1;gap:12px}
+.threshold span{border:1px solid #7dca92;color:#c9fed0;background:#204f43;font:500 18px/39px var(--display);text-align:center}
+.threshold svg{stroke:#90ffaa;filter:drop-shadow(0 0 3px #68fe93ad)}
+.bench{margin-top:5px;border:1px solid #779989;box-shadow:0 5px 0 #071a17;border-radius:10px}
+.stage{background:var(--scope);box-shadow:inset 0 0 0 6px #18352d,inset 0 0 0 7px #89a79170;border-color:#406d5b}
+.bench-bar,.bench-bar button{color:#c6e8d1;font:500 13px var(--display)}
+.bench-bar button:hover{color:white}
+.cell>g:first-of-type path{stroke:#79b79a}
+.wire path:first-child{stroke:#537c6d}.wire .spark{stroke:#83b493}
+.wire.live .spark,[data-state=fire] #out-wire{stroke:#a8ffae;filter:drop-shadow(0 0 5px #3eff75)}
+#wire-stop.live .spark{stroke:#ffa680}
+#out-signal{stroke:#173e35}
+.cell #out-label{fill:#caf7d5}.cell text[x="262"]{fill:#ffa786}
+[data-state=fire] #out-signal{stroke:#985411}
+.guide-pane{background:#e7ecd8}
+.pulse-keys button{background:linear-gradient(#fbfae8,#b8cbac);border-radius:4px}
+.guide-pane h2,.challenge h2{font-size:clamp(25px,2.38vw,32px);line-height:1.2;letter-spacing:-.06em}
+.under-bench :is(#paper,#rule-book) summary,.next-lesson a,.next-lesson a span{color:#d0f9d9}
+.challenge{border-color:#5a7969}.challenge>div:first-child{color:#e4ffe2}.challenge>div:first-child p{color:#d3eadc}
+.challenge .kicker,.next-lesson a:hover,.under-bench summary:hover{color:#96ffac}
+.challenge .puzzle-card{color:var(--ink);background:#dce7d7}
+.under-bench summary:focus-visible,.next-lesson a:focus-visible{outline-color:var(--art-spot)}
+.next-lesson{border-color:#5a7969}
+@media(prefers-reduced-motion:no-preference){
+  .threshold svg{animation:trace .85s ease-out}
+  .wire.live .spark{animation:conduct .4s linear}
+  [data-state=fire] #out-signal{animation:trace .28s ease-out}
+  @keyframes trace{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes conduct{from{stroke-dashoffset:42}to{stroke-dashoffset:0}}
+}
+@media(max-width:880px){
+  .prologue h1{font-size:clamp(29px,7vw,46px)}.bench{margin-top:0}
+  .photos{padding:6px;gap:6px}.photos figcaption{font-size:11px}
+  .bench-bar,.bench-bar button{font:600 12px DM,sans-serif}
+}
+@media(max-width:550px){.brand{font-size:14px}.bench-bar{padding-inline:15px}.threshold span{line-height:32px}}

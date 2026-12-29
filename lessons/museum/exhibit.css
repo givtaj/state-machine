@@ -1,0 +1,113 @@
+/* The same controls stay in reach across ten period designs. */
+:root{
+  --display-weight:600;--art-paper:var(--paper);--art-ink:var(--ink);--art-copy:var(--muted);--art-spot:var(--blue);
+  --field:#ede7d7;--panel:#fffdf6;--radius:5px;--button-radius:4px;
+  --caption:var(--art-copy);--accent:var(--blue)
+}
+body{overflow-x:clip}
+.bar{height:62px}
+nav{gap:16px}
+nav .outline{border-radius:var(--button-radius);border-color:currentColor}
+nav .quiet,#lessons summary{color:inherit}
+nav .quiet:hover,nav .outline:enabled:hover{background:var(--faint);color:var(--blue)}
+#lessons div{border-radius:5px;color:var(--ink);padding:7px;background:var(--panel)}
+#lessons a{border-radius:3px;color:var(--ink);padding:6px 10px;gap:10px;font-size:14px;min-height:41px}
+#lessons a:hover,#lessons a[aria-current]{background:var(--faint);color:var(--blue)}
+#lessons span{display:grid;place-items:center;background:var(--jacket);color:var(--label);width:26px;height:26px;letter-spacing:0;border-radius:2px}
+#lessons small{color:var(--muted)}
+#lessons a.view-all{margin-bottom:4px;border-bottom:1px solid var(--line);font-weight:690}
+#lessons .view-all svg{width:26px;height:17px}
+#lessons summary:hover{text-decoration:underline;text-underline-offset:4px}
+.prologue{position:relative;isolation:isolate;color:var(--art-ink);padding:clamp(24px,3vw,40px) 0;gap:4%;border:0}
+.prologue::before{content:'';position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-2;background:var(--art-paper);pointer-events:none}
+.prologue .introduction,.prologue .photos{min-width:0}
+.prologue .kicker{color:var(--art-spot);white-space:nowrap;gap:0;min-height:34px;flex-wrap:wrap;font-weight:750}
+.prologue .kicker>span::after{background:currentColor;width:23px;margin-inline:10px;opacity:.72}
+.prologue .kicker a{color:inherit}
+.people{margin-left:18px;border-left:1px solid currentColor;padding-inline-start:16px;line-height:1.4;
+  color:var(--art-ink);font:610 13px/1.3 DM,system-ui,sans-serif;position:relative;gap:5px}
+.people::before{content:'';position:absolute;inset:-9px -2px}
+.people .icon{height:17px;width:17px}
+.people:hover{text-decoration:underline;text-underline-offset:3px}
+.prologue h1{font:var(--display-weight) clamp(42px,4.8vw,66px)/1.01 var(--display);
+  text-wrap:balance;letter-spacing:-.035em;margin:10px 0 16px}
+.prologue p,.prologue #goal,.prologue #goal strong{color:var(--art-copy);max-width:54ch}
+.photos{max-width:100%;justify-self:stretch}
+.photos figcaption{color:var(--caption);font-size:12.5px;line-height:1.35}
+.enlarge,.enlarge .icon{border-radius:var(--radius)}
+.photos .enlarge:active{transform:none}
+.photos .enlarge .icon{background:#121713c9}
+.photos .enlarge:hover .icon{background:var(--blue)}
+.introduction #goal{margin-top:16px;gap:8px}
+.prologue :is(a,button):focus-visible{outline-color:var(--art-spot)}
+.prologue .enlarge:focus-visible{outline-offset:4px}
+.bench,.activity,.post-stage,.puzzle-card,.post-guess,.under-bench details[open]>div{
+  border-radius:var(--radius);background:var(--panel);border-color:var(--line);box-shadow:none
+}
+.stage,.writing,.post-workbench,.puzzle-card,.post-guess{background:var(--field);border-color:var(--line)}
+.bench,.post-stage{margin-top:26px}
+.exercise{padding-top:26px}
+.guide-pane h2,.challenge h2,#prompt,.post-quiz h2,.history h2{
+  font-family:var(--display);font-weight:var(--display-weight);letter-spacing:-.025em
+}
+.go,#choices button,#guesses button,#picks button{border-radius:var(--button-radius)}
+.go{background:var(--blue);border-color:var(--blue);color:white}
+.go:hover{background:color-mix(in srgb,var(--blue),black 20%)}
+button.go:focus-visible{outline-offset:3px}
+#choices button,#guesses button{background:var(--faint);color:var(--blue);border-color:var(--blue)}
+#choices button:hover,#guesses button:hover,#guesses button:focus-visible{color:white;background:var(--blue)}
+.under-bench details[open]>div{border-radius:var(--radius)}
+#rule-book summary,#paper summary,.expand summary,#show-rules{color:var(--muted)}
+#credits p a,.under-bench a{color:var(--blue);text-decoration-color:currentColor}
+.next-lesson{border-top:1px solid var(--line);padding-top:17px}
+.next-lesson>a{min-height:42px}
+@media(min-width:881px) and (max-height:900px){
+  .bar{height:54px}.prologue{padding-block:22px}.prologue h1{font-size:clamp(40px,4.4vw,60px);margin:6px 0 12px}
+  .prologue .photos{max-width:474px;justify-self:end}.introduction #goal{margin-top:12px}
+  .bench,.post-stage{margin-top:21px}.exercise{padding-top:21px}
+}
+@media(min-width:881px) and (max-height:770px){
+  .prologue{padding-block:14px}.prologue h1{font-size:clamp(36px,3.8vw,50px)}
+  .prologue .photos{max-width:402px}.introduction #goal{margin-top:9px}
+}
+@media(min-width:881px) and (max-width:1080px){
+  .prologue h1{font-size:4.7vw}.photos figcaption{font-size:12px}
+}
+@media(min-width:881px) and (max-height:760px){
+  .bar{height:48px}.bench{margin-top:14px}.guide-pane{padding-block:19px;gap:12px}
+  .guide-pane h2{margin-block:6px 9px}
+  .bench-bar{padding-top:6px}#apparatus{padding-block:6px 20px}
+  .prologue .kicker a{display:flex}
+}
+@media(max-width:880px){
+  .bar{height:58px}.prologue{padding-block:24px;gap:20px}
+  .prologue h1{font-size:clamp(38px,7vw,56px)}
+  .prologue p{max-width:65ch}.prologue .kicker{min-height:31px}
+  .brand .long-name{display:none}.prologue .photos{width:100%}
+}
+@media(max-width:600px){
+  .bar{height:52px}.brand{font-size:16px;gap:5px}.brand svg{width:26px}.bar nav{gap:5px}
+  #lessons{margin-left:10px;padding-left:9px}#lessons div{left:-103px;top:calc(100% + 13px)}
+  #lessons a{font-size:13px;gap:6px;padding:7px 6px}
+  .prologue{padding:16px 0 19px;gap:16px}
+  .prologue h1{font-size:clamp(32px,8.9vw,45px);margin:7px 0 10px}
+  .prologue .kicker{letter-spacing:.09em;font-size:10px}
+  .prologue .kicker>span::after{width:14px;margin-inline:7px}
+  .people{font-size:12px;margin-left:10px;gap:4px;padding-left:10px}
+  .people .icon{width:15px}.photos figcaption{font-size:11.5px}
+  .introduction #goal{margin-top:12px}
+  .bench,.post-stage{margin-top:17px}.exercise{padding-top:17px}
+  .next-lesson{flex-wrap:wrap}
+}
+@media(max-width:465px){
+  .brand>span{display:none}#lessons div{left:-37px}.bar nav{gap:5px}
+}
+@media(max-width:355px){
+  .people{font-size:11.5px;margin-left:7px;padding-left:7px}
+  .prologue .kicker a{font-size:12px;gap:1px}
+  .prologue .kicker>span::after{width:8px;margin-inline:5px}
+  .prologue .kicker .people .icon{display:none}
+}
+@media(forced-colors:active){
+  .enlarge,.go{border:1px solid ButtonText}
+}

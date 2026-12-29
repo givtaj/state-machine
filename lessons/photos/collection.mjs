@@ -1,4 +1,4 @@
-// Each group ends with a device. Archive entries link to portraits we cannot redistribute.
+// Each group ends with a device. Additional portraits in the credits are links only.
 import { readFileSync } from 'node:fs'
 
 const commons = name => 'https://commons.wikimedia.org/wiki/File:' + name
@@ -113,9 +113,13 @@ const photos = {
   ],
   huffman: [
     {
-      archive: 'MIT Museum', initials: 'DAH', caption: 'David Huffman',
-      title: 'David A. Huffman at the MIT Museum',
-      source: mit('00011182'), credit: 'MIT Museum, Biographical/Subject Files Collection, GCP-00011182.',
+      file: 'huffman-1952', caption: 'David Huffman, 1952',
+      title: 'David A. Huffman at MIT',
+      alt: 'Printed portrait of David Huffman in the September 1952 issue of Proceedings of the I.R.E.',
+      note: 'Two years after this portrait appeared, Huffman showed how to simplify a switching circuit. Try merging the two ways to light the bus sign.',
+      source: 'https://archive.org/details/proceedings-of-the-institute-of-radio-engineers_1952-09_40_9/page/1127/mode/1up',
+      credit: 'Proceedings of the I.R.E., September 1952, p. 1127. Internet Archive scan. Presumed U.S. public domain based on a renewal search.',
+      more: [mit('00011182'), 'Another portrait at the MIT Museum'],
     },
     {
       file: 'stop-requested', caption: 'A stop request light on a Brooklyn bus',
@@ -128,10 +132,14 @@ const photos = {
   ],
   mealy: [
     {
-      archive: 'The Imp-Print', initials: 'GHM', caption: 'George Mealy, 1945',
-      title: 'George Henry Mealy at the bottom of page 9 in The Imp-Print',
-      source: 'https://archive.org/details/impprint1945unse/page/9/mode/1up',
-      credit: 'The Imp-Print, Cohasset, 1945, bottom of p. 9. Paul Pratt Memorial Library.',
+      file: 'mealy-1959', caption: 'George Mealy, 1959',
+      title: 'George Henry Mealy at the IBM 704',
+      alt: 'George Mealy in a light shirt at the switch panel on the left, behind J. M. Manley at the printer',
+      note: 'Look at the back left. Mealy is leaning over the switches in a light shirt. J. M. Manley is at the printer. Our two-coin ticket machine is a small example of Mealy’s idea.',
+      source: 'https://archive.org/details/sim_record-at-t-bell-laboratories_1959-10_37_10/page/386/mode/1up',
+      credit: 'Bell Laboratories Record, October 1959, p. 386. Internet Archive scan. Presumed U.S. public domain based on a renewal search.',
+      more: ['https://archive.org/details/impprint1945unse/page/9/mode/1up', '1945 yearbook portrait, bottom of p. 9'],
+      focus: '0% 26%', zoom: 4.2,
     },
     {
       file: 'ticket-machine', caption: 'A London bus conductor’s ticket machine',
@@ -144,10 +152,13 @@ const photos = {
   ],
   moore: [
     {
-      archive: 'The Bugle', initials: 'EFM', caption: 'Edward Moore, 1947',
-      title: 'Edward Forrest Moore at the bottom right of page 84 in The Bugle (PDF, 18 MB)',
-      source: 'https://vtechworks.lib.vt.edu/server/api/core/bitstreams/f6cf25a7-6b28-463d-a2dc-01489cd98bda/content#page=88',
-      credit: 'The Bugle, Virginia Tech, 1947, bottom right of p. 84 (PDF page 88, 18 MB).',
+      file: 'moore-1953', caption: 'Edward Moore, 1953',
+      title: 'Edward Forrest Moore at Bell Labs',
+      alt: 'Printed portrait of Edward Moore in the October 1953 issue of Proceedings of the I.R.E.',
+      note: 'Moore studied what you can learn about a machine by watching it from the outside. Cover the dial and see how much the lamp tells you.',
+      source: 'https://archive.org/details/proceedings-of-the-institute-of-radio-engineers_1953-10_41_10/page/1527/mode/1up',
+      credit: 'Proceedings of the I.R.E., October 1953, p. 1527. Internet Archive scan. Presumed U.S. public domain based on a renewal search.',
+      more: ['https://vtechworks.lib.vt.edu/server/api/core/bitstreams/f6cf25a7-6b28-463d-a2dc-01489cd98bda/content#page=88', '1947 yearbook portrait, bottom right of p. 84 (PDF, 18 MB)'],
     },
     {
       file: 'voltmeter', caption: 'A 1950s voltmeter',
@@ -197,33 +208,56 @@ function attribution({ file, source, caption, credit, license, more }) {
   const terms = license ? link('https://creativecommons.org/licenses/' + license + '/',
     'CC ' + license.replaceAll('/', ' ').toUpperCase()) : ''
   const parts = [link(source, caption) + '.', escape(credit), terms, more && '· ' + link(...more)]
-  const id = file ? ` id="${file}-credit"` : ''
-  return `<p${id}>${parts.filter(Boolean).join(' ')}</p>`
+  return `<p id="${file}-credit">${parts.filter(Boolean).join(' ')}</p>`
 }
 
-function archivePortrait({ archive, initials, source, title, caption }) {
-  return `<figure class="portrait">
-      <a class="archive" href="${escape(source)}" target="_blank" rel="noreferrer"
-        aria-label="View portrait of ${escape(title)} in a new tab" title="${escape(title)}">
-        <span class="collection">${escape(archive)}</span>
-        <span class="monogram" aria-hidden="true">${escape(initials)}</span>
-        <span>View portrait <svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
-      </a>
-      <figcaption>${escape(caption)}</figcaption>
-    </figure>`
+function image({ file, alt }) {
+  const data = readFileSync(new URL(`./${file}.jpg`, import.meta.url)).toString('base64')
+  return `<img class="${file}" src="data:image/jpeg;base64,${data}" alt="${escape(alt)}">`
+}
+
+function framing({ focus, zoom = 1 }) {
+  return focus ? ` style="--focus:${focus};--zoom:${zoom}"` : ''
+}
+
+const notice = '<p>The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</p>'
+
+// Both the gallery and the history dialog use the same local image and credit.
+export function portraits(key) {
+  return photos[key].slice(0, -1).map(item =>
+    `<div data-portrait="${item.file}"${framing(item)}>${image(item)}</div>${attribution(item)}`)
+}
+
+export function profile({ key, number, year, file }, { people, story, paper, design }, entrance = false) {
+  const authors = photos[key].slice(0, -1)
+  if (authors.length !== people.length) throw new Error(`Missing portrait for ${key}`)
+  return `<template id="profile-${key}">
+    <section class="profile">
+      <div class="profile-date">Exhibit ${number} · ${year}</div>
+      <div class="contributors">${authors.map((item, i) => `<figure>
+        <div class="miniature" data-face="${item.file}"${framing(item)}></div>
+        <figcaption>${escape(people[i])}</figcaption>
+      </figure>`).join('')}</div>
+      <p>${escape(story)}</p>
+      <div class="profile-actions">${link(paper, 'Original work ↗')}
+        ${entrance ? `<a href="${file}">Explore exhibit →</a>` : ''}</div>
+      <details><summary>Credits &amp; design <svg class="icon"><use href="#down"/></svg></summary>
+        <p>Design inspired by ${link(design[1], design[0])}.</p>
+        ${key === 'neurons' ? notice : ''}
+      </details>
+    </section>
+  </template>`
 }
 
 export function gallery(key) {
   const group = photos[key]
   const figures = group.map((item, i) => {
-    if (item.archive) return archivePortrait(item)
-    const { file, title, caption, alt, note, focus, zoom = 1 } = item
-    const data = readFileSync(new URL(`./${file}.jpg`, import.meta.url)).toString('base64')
+    const { file, title, caption, note } = item
     const kind = i === group.length - 1 ? 'device' : 'portrait'
-    return `<figure class="${kind}"${focus ? ` style="--focus:${focus};--zoom:${zoom}"` : ''}>
+    return `<figure class="${kind}" data-portrait="${file}"${framing(item)}>
       <button class="enlarge" aria-label="Enlarge photo · ${escape(caption)}" aria-haspopup="dialog"
         data-title="${escape(title)}" data-note="${escape(note)}" data-credit="${file}-credit">
-        <img src="data:image/jpeg;base64,${data}" alt="${escape(alt)}">
+        ${image(item)}
         <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
       </button>
       <figcaption>${escape(caption)}</figcaption>
@@ -231,7 +265,7 @@ export function gallery(key) {
   })
   const credits = group.map(attribution)
   if (key === 'neurons') {
-    credits.push('<p>The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</p>')
+    credits.push(notice)
   }
   return {
     PHOTOS: `<div class="photos${group.length === 3 ? ' two-authors' : ''}">\n    ${figures.join('\n    ')}\n  </div>`,

@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import { course } from './course.mjs'
+import { editions } from './museum/editions.mjs'
+import { history } from './museum/history.mjs'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const pages = course.map(item => item.file)
@@ -13,6 +15,7 @@ test('ten dated lessons form one chronological path back to the start', () => {
   for (const [i, item] of course.entries()) {
     const page = read('dist/' + item.file)
     const links = page.match(/<details id="lessons">([\s\S]*?)<\/details>/)[1]
+    assert.ok(links.includes('href="index.html#collection"'))
     assert.deepEqual([...links.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]), pages)
     assert.ok(links.includes(`href="${item.file}" aria-current="page"`))
     assert.equal(links.match(/aria-current="page"/g).length, 1)
@@ -42,7 +45,6 @@ test('every introduction identifies its authors and embeds a different device fo
     for (const [j, [, kind, figure]] of figures.entries()) {
       const caption = figure.match(/<figcaption>([^<]+)<\/figcaption>/)[1]
       if (kind === 'portrait') assert.ok(caption.includes(authors[i][j]), file)
-      if (kind === 'portrait' && figure.includes('class="archive"')) continue
       assert.match(figure, /<button class="enlarge" aria-label="[^"]+" aria-haspopup="dialog"/, file)
       assert.match(figure, /data-title="[^"]+" data-note="[^"]+"/, file)
       assert.match(figure, /<img [^>]+ alt="[^"]+">/, file)
@@ -56,35 +58,94 @@ test('every introduction identifies its authors and embeds a different device fo
     }
   }
   assert.equal(devices.size, pages.length)
+  assert.equal(embedded.size, 21)
   const files = readdirSync(new URL('photos/', import.meta.url)).filter(file => /\.jpe?g$/i.test(file))
   assert.deepEqual(files.sort(), [...embedded].sort())
 })
 
-test('portraits without verified reuse rights stay at their archives', () => {
-  const archives = new Map([
-    ['07-huffman.html', 'https://mitmuseum.mit.edu/collections/object/GCP-00011182'],
-    ['08-mealy.html', 'https://archive.org/details/impprint1945unse/page/9/mode/1up'],
-    ['09-moore.html', 'https://vtechworks.lib.vt.edu/server/api/core/bitstreams/f6cf25a7-6b28-463d-a2dc-01489cd98bda/content#page=88'],
-  ])
-  for (const file of pages) {
+test('the three periodical photographs have traceable credits and earlier portraits stay link-only', () => {
+  for (const [file, image, publication, earlier] of [
+    ['07-huffman.html', 'huffman-1952', '1952-09_40_9/page/1127/', 'mitmuseum.mit.edu/collections/object/GCP-00011182'],
+    ['08-mealy.html', 'mealy-1959', '1959-10_37_10/page/386/', 'archive.org/details/impprint1945unse/page/9/'],
+    ['09-moore.html', 'moore-1953', '1953-10_41_10/page/1527/', 'vtechworks.lib.vt.edu/server/api/core/bitstreams/'],
+  ]) {
     const page = read('dist/' + file)
-    const source = archives.get(file)
-    const links = [...page.matchAll(/<a class="archive" href="([^"]+)"/g)]
-    assert.deepEqual(links.map(match => match[1]), source ? [source] : [], file)
-    if (!source) continue
-    const portrait = page.match(/<figure class="portrait">([\s\S]*?)<\/figure>/)[1]
-    assert.match(portrait, /target="_blank" rel="noreferrer"\s+aria-label="View portrait of /, file)
-    assert.doesNotMatch(portrait, /<img|<iframe|data:image/, file)
-    assert.equal(page.match(/data:image\/jpeg;base64,/g)?.length, 1, file)
+    const portrait = page.match(/<figure class="portrait"[^>]*>([\s\S]*?)<\/figure>/)[1]
+    assert.ok(portrait.includes(`data-credit="${image}-credit"`), file)
+    const credit = page.split(`<p id="${image}-credit">`)[1].split('</p>')[0]
+    assert.ok(credit.includes(publication) && credit.includes(earlier), file)
+    assert.match(credit, /renewal search/)
+    assert.doesNotMatch(portrait, /<a |<iframe/)
+    assert.equal(page.match(/data:image\/jpeg;base64,/g)?.length, 2, file)
   }
 })
 
-test('Pages ships only the course, with working relative navigation and notices', () => {
+test('the museum entrance offers ten chronological exhibits and a working tape machine', () => {
+  const entrance = read('dist/index.html')
+  assert.doesNotMatch(entrance, /http-equiv="refresh"/i)
+  assert.match(entrance, /<title>State Machine Museum/)
+  assert.ok(entrance.includes(read('turing-machine.js')))
+  assert.ok(entrance.includes(read('museum/entrance.js')))
+  assert.ok(entrance.includes(`class="enter" href="${pages[0]}"`))
+  assert.deepEqual([...entrance.matchAll(/class="open-exhibit" href="([^"]+)"/g)].map(m => m[1]), pages)
+  assert.equal(entrance.match(/<svg class="print"/g).length, course.length)
+  assert.equal(entrance.match(/data:image\/jpeg;base64,/g).length, 11)
+  assert.equal(entrance.match(/<button class="curator"/g).length, course.length)
+})
+
+test('each person has a credited portrait and a short history in both views', () => {
+  const entrance = read('dist/index.html')
+  for (const { key, year, file } of course) {
+    const { paper, design, people, story } = history[key]
+    assert.ok(story.split(/\s+/).length <= 55, key)
+    const page = read('dist/' + file)
+    assert.match(page, /class="brand" href="index.html"/)
+    for (const html of [entrance, page]) {
+      assert.ok(html.includes(`data-profile="${key}"`), key)
+      const profile = html.split(`<template id="profile-${key}">`)[1].split('</template>')[0]
+      assert.ok(profile.includes(String(year)) && profile.includes(story), key)
+      for (const link of [paper, design[1]]) {
+        assert.ok(link.startsWith('https://') && profile.includes(`href="${link}"`), key)
+      }
+      const faces = [...profile.matchAll(/data-face="([^"]+)"/g)].map(m => m[1])
+      assert.equal(faces.length, people.length, key)
+      for (const [i, id] of faces.entries()) {
+        assert.ok(profile.includes(`<figcaption>${people[i]}</figcaption>`), key)
+        assert.ok(html.includes(`data-portrait="${id}"`), id)
+        assert.ok(html.includes(`id="${id}-credit"`), id)
+      }
+    }
+  }
+})
+
+test('every period design includes only its display font and license alongside DM Sans', () => {
+  const fonts = new Set()
+  for (const { key, file } of course) {
+    const html = read('dist/' + file)
+    const { font } = editions[key]
+    assert.ok(html.includes(`data-exhibit="${key}"`))
+    assert.ok(html.includes(read(`museum/${key}.css`)), file)
+    assert.ok(html.includes(read(`fonts/${font}.txt`)), font)
+    assert.equal(html.match(/data:font\/woff2;base64,/g).length, 2, file)
+    fonts.add(font)
+  }
+  assert.equal(fonts.size, course.length)
+  for (const { font } of [editions.turing, editions['rabin-scott']]) {
+    assert.ok(read('dist/index.html').includes(read(`fonts/${font}.txt`)), font)
+  }
+})
+
+test('Pages ships only the museum, with working relative navigation and notices', () => {
   const files = readdirSync(new URL('dist/', import.meta.url)).filter(file => !file.startsWith('.'))
   assert.deepEqual(files.sort(), [...pages, 'index.html'].sort())
-  assert.ok(read('dist/index.html').includes(`content="0;url=${pages[0]}"`))
-  for (const file of pages) {
+  for (const file of files) {
     const html = read('dist/' + file)
+    assert.doesNotMatch(html, /<(?:iframe|script|img)\b[^>]*\bsrc="(?!data:)|@import\s|url\(['"]?https?:/i)
+    assert.match(html, /prefers-reduced-motion:\s*reduce/)
+    const markup = html.split('<script>')[0]
+    for (const [, id] of markup.matchAll(/href="#([^"]+)"/g)) {
+      assert.ok(markup.includes(`id="${id}"`), file + ' → #' + id)
+    }
     for (const link of pages) assert.ok(html.includes(`href="${link}"`), file + ' → ' + link)
     for (const notice of ['../LICENSE-MIT', '../THIRD_PARTY_NOTICES.txt', 'fonts/OFL.txt']) {
       assert.ok(html.includes(read(notice)), file + ' missing ' + notice)

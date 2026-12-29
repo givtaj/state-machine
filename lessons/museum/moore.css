@@ -1,0 +1,51 @@
+/* Warm enamel, a red tuning needle and a radio grille. */
+:root{--ink:#282e2a;--muted:#48554f;--blue:#a6361d;--paper:#ebe9df;--line:#b8bbb0;--faint:#f5ded3;--field:#b7cfc2;
+  --panel:#faf9f2;--art-paper:#c7ded2;--display-weight:500;--radius:9px;--button-radius:6px}
+.mast{border-color:#b4b8aa;background:#f5f4ec;--bar-paper:#f5f4ec}
+.brand{font:500 22px var(--display);letter-spacing:-.025em}
+.prologue{padding-block:29px 42px;gap:7%}
+.prologue::before{background:linear-gradient(90deg,transparent 0 1%,#ecf5e817 53%,transparent 100%),var(--art-paper);
+  box-shadow:inset 0 -7px #436458,inset 0 -11px #92ac9b}
+.prologue::after{content:'';position:absolute;inset:auto 0 20px;height:7px;
+  background:linear-gradient(90deg,transparent 74%,var(--blue) 74% calc(74% + 3px),transparent calc(74% + 3px)),
+    repeating-linear-gradient(90deg,#476456 0 1px,transparent 1px 9px);border-top:1px solid #6d8075}
+.prologue .kicker{color:#7b311e}
+.prologue h1{font-size:clamp(41px,5.25vw,68px);font-weight:500;line-height:1.04;letter-spacing:-.039em}
+.introduction p{color:#29423b}
+.introduction{position:relative}
+.introduction::before{content:'';position:absolute;top:7%;bottom:7%;right:calc(100% + 16px);width:38px;
+  background:radial-gradient(circle,#20453599 1.15px,transparent 1.5px) center/7px 7px}
+.photos figcaption{color:#2e493e}
+.photos .enlarge{border-radius:8px;outline:1px solid #6c837777;outline-offset:3px}
+#goal .probe-line{gap:20px}
+#goal .probe-lamp{font-size:14px;color:#29423b}
+.probe-lamp i{border-color:#ebecdd;box-shadow:0 1px 0 1px #799388,0 3px 4px #41534e50}
+#goal strong{color:#29423b}
+.bench,.puzzle-card{border:1px solid #aeb1a1;box-shadow:0 3px 0 #c0bfae,0 9px 18px #3a39260c}
+.stage{background:linear-gradient(#ecede5,#dadcd1);box-shadow:inset 0 2px 0 #fefef9}
+.bench-bar span{font:500 17px var(--display);color:#293e34}
+.meter-face{filter:drop-shadow(0 6px 5px #172a203d)}
+.probe-keys button{background:linear-gradient(#fffdf4,#eeebdd);border:1px solid #545b50;border-radius:4px;
+  box-shadow:0 3px #bab5a7,0 4px #404638,0 6px 6px #22282033;font:500 23px var(--display)}
+.guide-pane h2,.challenge h2{font-size:clamp(30px,3.2vw,40px);line-height:1.09}
+.run-controls .go{border-radius:25px;padding-inline:22px;box-shadow:0 2px 0 #7b2c19}
+@media(prefers-reduced-motion:no-preference){
+  #needle{transition:transform .49s cubic-bezier(.27,1.15,.42,1.05)}
+  #goal .probe-lamp.q4 i{animation:warm-up .88s ease-out}
+  @keyframes warm-up{from{filter:brightness(.5);box-shadow:none}80%{filter:brightness(1.2)}}
+}
+@media(min-width:881px){
+  .prologue{grid-template-columns:1fr 1.04fr}
+  .prologue .introduction{grid-column:2;grid-row:1}
+  .prologue .photos{grid-column:1;grid-row:1;justify-self:start}
+  .introduction::before{width:clamp(26px,3vw,38px)}
+}
+@media(min-width:881px) and (max-height:840px){
+  .prologue{padding-block:19px 36px}.prologue h1{font-size:clamp(40px,4.55vw,59px)}
+  .photos{margin-left:4px}
+}
+@media(max-width:880px){
+  .prologue h1{font-size:clamp(33px,8.2vw,54px)}.introduction::before{display:none}.photos{padding-inline:4px}
+  .prologue{gap:20px;padding:17px 0 39px}.prologue .photos figcaption{margin-top:11px}
+}
+@media(max-width:550px){.brand{font-size:16px}.photos{gap:12px}.probe-keys button{font-size:19px}}

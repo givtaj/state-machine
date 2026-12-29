@@ -86,7 +86,7 @@
     paper: {
       title: 'Huffman’s 1954 method',
       text: 'David Huffman used flow tables to design circuits with memory. Comparing rows let designers remove redundant ones before building the circuit. Our call lamp illustrates a simple case with every button defined.',
-      url: 'https://dspace.mit.edu/handle/1721.1/4804',
+      url: window.instrument.paper,
       link: 'Open MIT’s technical report 274',
     },
     terms: {

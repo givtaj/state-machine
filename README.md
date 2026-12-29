@@ -1,16 +1,17 @@
 # State Machine
 
-[**Start Lesson 1**](https://givtaj.github.io/state-machine/) · [Turing’s proof](https://givtaj.github.io/state-machine/01-turing.html#proof) · [Rust SDK](#rust-sdk)
+[**State Machine Museum**](https://givtaj.github.io/state-machine/) · [Start Lesson 1](https://givtaj.github.io/state-machine/01-turing.html) · [Turing’s proof](https://givtaj.github.io/state-machine/01-turing.html#proof) · [Rust SDK](#rust-sdk)
 
-Can a machine predict what every other machine will do? Try both answers when the copier finds itself on the list.
+[![The State Machine Museum entrance with a working paper machine and ten illustrated exhibits.](docs/screenshots/museum.png)](https://givtaj.github.io/state-machine/)
 
-[![Step 5 of Turing’s proof. A copier reads its own instructions and asks you to predict whether it will keep writing.](docs/screenshots/turing.png)](https://givtaj.github.io/state-machine/01-turing.html#proof)
+## State Machine Museum, 1936–1959
 
-## Ten interactive lessons, 1936–1959
-
-Follow ten milestones in the history of state machines. Each lesson starts
-with a problem you can try by hand. Play the machine, pause it, or step back
-to see which input changed the outcome.
+Try **One step** at the [museum entrance](https://givtaj.github.io/state-machine/)
+to move Turing’s pencil. Choose an illustrated exhibit to use its machine,
+or select a name to meet the people behind it. Each of the ten lessons
+has its own period-inspired design. **People & history** opens a short
+story with the original work, image credits and the design reference.
+**Exhibits → All exhibits** returns to the collection.
 
 **[01 · Turing’s paper machine](https://givtaj.github.io/state-machine/01-turing.html)**
 
@@ -18,6 +19,10 @@ Finish the pattern `0 1 0 ?`, then watch a pencil follow four rules. Explore
 [why Turing chose this problem](https://givtaj.github.io/state-machine/01-turing.html#why),
 try the [14-step proof](https://givtaj.github.io/state-machine/01-turing.html#proof)
 and [test a prediction](https://givtaj.github.io/state-machine/01-turing.html#limits).
+
+Can a machine predict what every other machine will do? Try both answers when the copier finds itself on the list.
+
+[![Step 5 of Turing’s proof. A copier reads its own instructions and asks you to predict whether it will keep writing.](docs/screenshots/turing.png)](https://givtaj.github.io/state-machine/01-turing.html#proof)
 
 | [02 · Turing’s second machine](https://givtaj.github.io/state-machine/02-growing.html) | [03 · Emil Post’s worker](https://givtaj.github.io/state-machine/03-post.html) |
 | --- | --- |
@@ -46,7 +51,8 @@ manuscript and Kleene’s research memorandum. Each history panel links to the
 source and identifies the teaching examples we designed for the course.
 
 Select a photo to see the full image, its source and how it relates to the
-lesson. In Lessons 7–9, **View portrait** opens the original archive online.
+lesson. All ten galleries work offline. Lessons 7–9 also link to earlier
+portraits in museum and yearbook collections.
 **View code** shows the TypeScript and Rust examples alongside the rules.
 
 ### Run the lessons offline
@@ -60,9 +66,9 @@ node lessons/build.mjs
 node --test lessons/*.test.mjs
 ```
 
-Open `lessons/dist/index.html`. Each page embeds its WebAssembly engine, artwork,
+Open `lessons/dist/index.html` to visit the museum. Each page embeds its WebAssembly engine, artwork,
 [photographs](lessons/photos/README.md) and fonts. Keep the HTML files together
-so the **Lessons** menu works.
+so the **Exhibits** menu works.
 [GitHub Actions](.github/workflows/pages.yml) builds and tests the same pages
 on each push to `main` and deploys only `lessons/dist` to GitHub Pages.
 
@@ -256,5 +262,5 @@ manifest sets `private: true`, and the Rust crates disable publication.
 
 The original code, lessons and illustrations are available under the
 [MIT license](LICENSE-MIT), including the Rust SDK and Node.js wrapper.
-The [photographs](lessons/photos/README.md), [DM Sans font](lessons/fonts/OFL.txt)
+The [photographs](lessons/photos/README.md), [fonts](lessons/fonts/README.md)
 and [bundled third-party software](THIRD_PARTY_NOTICES.txt) have separate notices.

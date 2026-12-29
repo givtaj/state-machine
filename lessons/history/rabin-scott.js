@@ -79,7 +79,7 @@
     paper: {
       title: 'Rabin and Scott’s 1959 proof',
       text: 'Michael Rabin and Dana Scott proved that a finite machine with several possible moves can be replaced by one with one move per input. The trick is to remember the whole set of possible states. Our digit puzzle illustrates their construction.',
-      url: 'https://www.cs.cmu.edu/~cdm/resources/RabinScott1959.pdf#page=7',
+      url: window.instrument.paper,
       link: 'Read section 5 on nondeterminism',
     },
     terms: {

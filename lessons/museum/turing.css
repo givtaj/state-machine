@@ -1,0 +1,47 @@
+/* A bound mathematics journal. */
+:root{--ink:#221e1b;--muted:#53493f;--blue:#862e25;--paper:#f6f1e4;--line:#c4b8a1;--panel:#fffaf0;
+  --field:#efe7d4;--faint:#f6e2d4;--display-weight:500;--radius:1px;--button-radius:2px;--serif:Display,Georgia,serif}
+.mast{border:0}.bar{border-bottom:4px double var(--ink)}
+.brand{font:500 25px/1 var(--serif);letter-spacing:-.04em}
+.prologue{border-bottom:1px solid var(--ink);box-shadow:0 3px var(--paper),0 4px var(--ink)}
+.prologue .kicker{letter-spacing:.18em}
+.prologue .kicker>span::after{width:37px}
+.prologue h1{font-size:clamp(50px,5.25vw,74px);letter-spacing:-.052em;line-height:.98}
+.introduction p{font-size:18px;line-height:1.45}
+.introduction p:first-of-type::first-letter{font:500 3.1em/.78 var(--serif);color:var(--blue);float:left;margin:.07em .065em 0 0}
+.photos{gap:15px;counter-reset:fig}
+.photos figure{counter-increment:fig}
+.enlarge{outline:1px solid #736555;outline-offset:3px}
+.photos figcaption{font-family:Georgia,serif;font-size:13px;font-style:italic;margin-top:12px}
+.photos figcaption::before{content:'Fig. ' counter(fig,upper-roman) '. ';color:var(--blue);font-style:normal;font-variant:small-caps;font-weight:bold}
+.activity{border:1px solid #9a8b72;box-shadow:0 3px 0 #d9cfba}
+.writing{background-image:linear-gradient(90deg,transparent 3.3%,#bd786c60 3.3%,#bd786c60 calc(3.3% + 1px),transparent calc(3.3% + 1px)),
+  repeating-linear-gradient(#76889d25 0 1px,transparent 1px 26px);background-position:0 10px}
+#prompt{font-size:clamp(32px,3.3vw,44px);line-height:1.02;letter-spacing:-.045em}
+#choices button{font:500 34px var(--serif);box-shadow:0 2px var(--blue)}
+#choices button:active{box-shadow:none}
+#strip path{stroke:#30281f}
+#moves .lit{background:var(--blue);border-radius:1px}
+#moves.waiting .lit:after{color:var(--blue)}
+.history h2{letter-spacing:-.04em}
+#original,.cup-example,.comparison,.proof-frame,.experiment{border-radius:2px;border-color:var(--line)}
+.proof-frame,#original,.cup-example{background:var(--panel)}
+.proof-board,.experiment,.comparison{background-color:var(--field);background-image:repeating-linear-gradient(#80796414 0 1px,transparent 1px 26px)}
+.proof-chapters{border-top:1px solid var(--line)}
+.proof-chapters button[aria-current]{background:var(--panel)}
+.proof-top .kicker{color:var(--blue)}
+.proof-frame{box-shadow:0 3px 0 #d9cfba}
+.next-lesson{border-top:3px double var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+  .activity[data-scene=demo] #moves .lit{animation:impression .32s ease-out}
+  @keyframes impression{from{box-shadow:0 0 0 6px #862e2533}to{box-shadow:0 0 0 0 #862e25aa}}
+}
+@media(min-width:881px) and (max-height:850px){
+  .prologue h1{font-size:clamp(44px,4.6vw,63px)}.introduction p{font-size:16px}
+}
+@media(max-width:880px){.introduction p{font-size:16px}.prologue h1{font-size:clamp(37px,7.8vw,60px)}}
+@media(max-width:600px){
+  .brand{font-size:18px}.introduction p{font-size:15px}.prologue h1{font-size:clamp(33px,8.7vw,47px)}
+  .photos{padding-inline:3px;gap:13px}.photos figcaption{font-size:12px}
+  .prologue .kicker{letter-spacing:.08em}.prologue .kicker>span::after{width:14px}#prompt{font-size:29px}
+}

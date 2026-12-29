@@ -1,3 +1,5 @@
+import { swatch } from './museum/editions.mjs'
+
 // A chronological selection. Turing's two examples share a paper and a date.
 export const course = [
   ['01-turing', 1936, 'Turing’s paper machine'],
@@ -16,8 +18,8 @@ export const course = [
   key: id.slice(3),
 }))
 
-export const menu = course.map(({ file, year, title, number }) =>
-  `<a href="${file}"><span>${number}</span> ${title}<small>${year}</small></a>`
+export const menu = course.map(({ key, file, year, title, number }) =>
+  `<a href="${file}"><span style="${swatch(key)}">${number}</span> ${title}<small>${year}</small></a>`
 ).join('\n')
 
 export function footer(index) {

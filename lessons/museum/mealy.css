@@ -1,0 +1,58 @@
+/* A two-colour bus ticket, its perforations and punch marks. */
+:root{--ink:#472035;--muted:#634755;--blue:#882444;--paper:#f6eee5;--line:#cba6a2;--faint:#f8d7ce;--field:#dfe4dc;
+  --panel:#fffbf2;--art-paper:#f6c4b8;--art-spot:#711a38;--display-weight:700;--radius:3px;--button-radius:4px}
+.mast{background:#64223a;--accent:#ffd499;--bar-paper:#64223a;color:#fff4ed;border:0}
+.mast :focus-visible{outline-color:#fed897}
+.brand{font:700 19px var(--display);letter-spacing:-.035em}
+.prologue{position:relative;margin:25px auto 0;padding:24px 38px;gap:7%;isolation:isolate}
+.prologue::before{inset:0;border-block:1px solid #ac5867;background:repeating-linear-gradient(100deg,transparent 0 4px,#a4434508 4px 5px),#f6c6b7;
+  mask:radial-gradient(circle at 0,transparent 5px,black 5.7px) left/51% 17px repeat-y,
+    radial-gradient(circle at 100%,transparent 5px,black 5.7px) right/51% 17px repeat-y}
+.prologue::after{content:'';pointer-events:none;position:absolute;inset:10px 17px;border:1px solid #923848;z-index:-1;
+  background:repeating-linear-gradient(0deg,#9b4657 0 7px,transparent 7px 12px) 51%/1px 100% no-repeat}
+.prologue .kicker{color:#5d1c30}
+.prologue .kicker>span{font:700 14px var(--mono);letter-spacing:.08em}
+.prologue h1{font-size:clamp(46px,4.75vw,64px);letter-spacing:-.048em;line-height:1.03;color:#651f3c}
+.prologue p,.prologue #goal strong{color:#442033}
+.introduction #goal{gap:10px}
+.photos{gap:12px}
+.photos .enlarge{border-radius:0;border:1px solid #8e3b52}
+.photos figcaption{color:#502437;font-weight:580}
+.fare-ticket{background:#ffd9c6;border-color:#a34459;color:#72203d}
+.fare-ticket span{border-color:#a34459}
+.price .fare-ticket{background:#fff5df}
+.stage{background-color:#e4d8c8;background-image:repeating-linear-gradient(90deg,#6e3a2810 0 1px,transparent 1px 10px)}
+.vend-case{background:linear-gradient(145deg,#a84f5b,#7c2d44 55%,#561c33);border-color:#411427;
+  box-shadow:inset 0 3px 1px #ffcbbf88,0 4px #441d29,0 6px #39242b,0 10px 10px #38202677}
+.fare-sign{font-family:var(--display);color:#fff1d0}
+.fare-counter{color:#fff1d0}
+.fare-tray{border-color:#391929;background:linear-gradient(#2c1923,#532c3e);box-shadow:0 2px #b77777,inset 0 -7px #9d6769}
+#tray-label{color:#ffe0de}
+#dropped .fare-ticket{background:#ffefd0}
+.bench,.puzzle-card{border:1px solid #8f4251}
+.stage{border-right:2px dashed #99465d}
+.guide-pane h2,.challenge h2{letter-spacing:-.04em;line-height:1.12}
+.run-controls .go{border-radius:3px;box-shadow:0 2px #49132c}
+@media(prefers-reduced-motion:no-preference){
+  .price .fare-ticket{animation:pull .53s cubic-bezier(.16,.88,.26,1)}
+  @keyframes pull{from{clip-path:inset(0 100% 0 0);transform:translateX(-20px)}to{clip-path:inset(0)}}
+  #balance{transition:color .25s}
+  .dispenser:has(#dropped .fare-ticket) .fare-sign{animation:punch .33s ease-out}
+  @keyframes punch{50%{transform:translateY(2px);color:#fff}}
+}
+@media(min-width:881px) and (max-height:860px){.prologue{margin-top:17px;padding-block:20px}.prologue h1{font-size:clamp(39px,4.2vw,56px)}}
+@media(min-width:881px) and (max-height:760px){.prologue{margin-top:12px;padding-block:17px}.dispenser{max-width:391px}}
+@media(max-width:880px){
+  .prologue{margin-top:17px;padding:24px 29px;gap:20px}
+  .prologue::after{background:none}.prologue h1{font-size:clamp(32px,7.65vw,51px)}
+  .photos{border-top:1px dashed #963c5a;padding-top:16px}
+  .stage{border-right:0;border-bottom:1px dashed #99465d}
+}
+@media(max-width:550px){
+  .brand{font-size:14px}.prologue{padding:16px 21px 20px;gap:14px}
+  .prologue::after{inset:7px 11px}.prologue .kicker>span{font-size:10px}
+  .prologue .kicker>span::after{width:7px;margin-inline:4px}.prologue .people{padding-left:6px;margin-left:6px}
+  .photos{gap:7px;padding-top:13px}
+}
+@media(max-width:385px){.prologue .kicker .people .icon{display:none}.prologue .kicker{font-size:9px}}
+@media(max-width:341px){.prologue .kicker a{margin-left:3px;font-size:11px;gap:0}.prologue .people{font-size:11px}}

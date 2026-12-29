@@ -2,15 +2,6 @@
 .history-intro{gap:4%}
 .history-intro h1{text-wrap:balance}
 .history-intro p{max-width:61ch}
-.history-intro .archive{container-type:inline-size;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;
-  background:repeating-linear-gradient(5deg,transparent 0 2px,#ffffff05 2px 3px),#293e36;color:var(--ivory);text-decoration:none}
-.archive::before{content:'';position:absolute;inset:5%;border:1px solid #d6bd8b88;border-radius:3px}
-.archive span{display:flex;align-items:center;gap:.22em;font-size:clamp(10px,8cqi,15px);font-weight:550}
-.archive .collection{font-size:clamp(8px,6.6cqi,14px);color:#e1c99b;text-transform:uppercase;letter-spacing:.1em}
-.archive .monogram{font:400 28cqi/1.1 var(--serif);letter-spacing:-.07em;padding-right:.07em}
-.archive .icon{width:1em;height:1em}
-.archive:hover::before,.archive:focus-visible::before{border-color:#e1c99b}
-.archive:hover span:last-child{text-decoration:underline}
 #goal{display:grid;justify-items:start;gap:10px;margin-top:18px;font-size:14px;color:var(--muted)}
 #goal strong{color:var(--ink);font-weight:630}
 .bench,.puzzle-card{border:1px solid #dcd9ce;border-radius:16px;box-shadow:0 6px 21px #5c482408;background:white;overflow:hidden}

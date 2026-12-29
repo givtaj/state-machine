@@ -1,0 +1,44 @@
+/* Relay drawing on a cyanotype grid. */
+:root{--ink:#102e4c;--muted:#425969;--blue:#16477b;--line:#a1b7c8;--paper:#eef3f6;--faint:#dae8f4;--field:#174873;
+  --panel:#fbfdfc;--art-paper:#143f73;--art-ink:#f2fbff;--art-copy:#e1f1fc;--art-spot:#ffda8f;
+  --bar-paper:#113960;--accent:var(--art-spot);--radius:2px;--button-radius:2px;
+  --blueprint:linear-gradient(#98ccf517 1px,transparent 1px) center/20px 20px,
+    linear-gradient(90deg,#98ccf517 1px,transparent 1px) center/20px 20px,
+    linear-gradient(#98ccf51d 1px,transparent 1px) center/100px 100px,
+    linear-gradient(90deg,#98ccf51d 1px,transparent 1px) center/100px 100px}
+.mast{color:white;border-color:#94bad970}
+.mast :focus-visible,.stage :focus-visible{outline-color:#ffdc89}
+.prologue::before{background:var(--blueprint),var(--art-paper)}
+.prologue h1{font-size:clamp(49px,5.3vw,72px);line-height:.96;letter-spacing:.02em;text-transform:uppercase}
+.prologue .kicker{font-family:var(--mono)}
+.prologue .kicker>span::after{height:6px;border-radius:6px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,radial-gradient(circle,currentColor 2.5px,transparent 3px) left/6px 6px no-repeat,radial-gradient(circle,currentColor 2.5px,transparent 3px) right/6px 6px no-repeat}
+.photos{counter-reset:plate;gap:14px}
+.photos figure{position:relative;counter-increment:plate}
+.photos figure::before,.photos figure::after{content:'';position:absolute;z-index:1;pointer-events:none;width:15px;height:15px;
+  background:linear-gradient(#fff,#fff) center/100% 1px no-repeat,linear-gradient(#fff,#fff) center/1px 100% no-repeat}
+.photos figure::before{top:-7px;left:-7px}.photos figure::after{top:-7px;right:0;width:8px;
+  background:linear-gradient(#fff,#fff) center/100% 1px no-repeat,linear-gradient(#fff,#fff) right/1px 100% no-repeat}
+.enlarge{border:1px solid #cde5f4;padding:5px;background:#195281}
+.photos figcaption{font-size:12px;line-height:1.5;margin:0;padding:7px 6px;border:1px solid #cfe7f587;border-top:none}
+#goal .strip span{background:#164a7e;border-color:#b3d5ed;color:#fff4d7;border-radius:2px;box-shadow:none}
+#goal .strip .icon{color:#f3cf92}
+.bench{border-color:var(--blue);box-shadow:0 3px 0 #154173}
+.stage{background:var(--blueprint),var(--field);border-color:var(--blue)}
+.bench-bar,.bench-bar button:hover{color:#eff7ff}
+.bench-bar button:hover{text-decoration:underline}
+.bench-bar span{font:600 19px var(--display);text-transform:uppercase;letter-spacing:.075em}
+.lock-case{background:linear-gradient(165deg,#45697e,#2c4c62 55%,#112e45);border-color:#0e233a;box-shadow:inset 0 3px #8ca3a9,0 6px #0e283d,0 12px 12px #0a233a61}
+.guide-pane h2,.challenge h2{letter-spacing:0;font-size:clamp(32px,3.8vw,42px)}
+.run-controls .go{box-shadow:0 3px 0 #0c2e4d}
+#apparatus[data-state=open] .lock-case{outline:2px solid #ffdc8a;outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+  #goal .strip span{animation:contact .5s ease-out backwards}
+  #goal .strip span:nth-of-type(2){animation-delay:.11s}#goal .strip span:nth-of-type(3){animation-delay:.22s}
+  #goal .strip span:nth-of-type(4){animation-delay:.33s}
+  @keyframes contact{0%{background:#ffdf8c;color:#164a7e;box-shadow:0 0 10px #ffda7c}}
+  .on .glass{animation:relay .3s ease-out}
+  @keyframes relay{from{filter:drop-shadow(0 0 12px #ffd26b)}}
+}
+@media(min-width:881px) and (max-height:835px){.prologue h1{font-size:clamp(42px,4.5vw,58px)}}
+@media(max-width:880px){.prologue{gap:24px}.prologue h1{font-size:clamp(35px,8.7vw,55px)}.photos{gap:16px}}
+@media(max-width:550px){.photos figcaption{font-size:11px;padding:5px}.enlarge{padding:3px}.guide-pane h2,.challenge h2{font-size:30px}}

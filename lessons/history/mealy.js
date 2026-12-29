@@ -56,7 +56,7 @@
     paper: {
       title: 'Mealy’s 1955 design',
       text: 'George Mealy described circuits by labeling each change with an input and an output. In a Mealy machine, what comes out depends on the state before the press and on the press itself. The ticket dispenser is our example.',
-      url: 'https://doi.org/10.1002/j.1538-7305.1955.tb03788.x',
+      url: window.instrument.paper,
       link: 'Open Mealy’s paper',
     },
     terms: {

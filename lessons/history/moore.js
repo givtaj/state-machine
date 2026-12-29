@@ -68,7 +68,7 @@
     paper: {
       title: 'Moore’s 1956 experiment',
       text: 'Edward F. Moore described experiments for telling hidden states apart. These are his exact transitions for Machine A. We use a lamp for output 1 and darkness for 0. The dial lets you see what his experimenter had to infer.',
-      url: 'https://www.cs.cmu.edu/~cdm/resources/Moore1956-gedanken-experiments.pdf#page=6',
+      url: window.instrument.paper,
       link: 'See Machine A on page 134',
     },
     terms: {

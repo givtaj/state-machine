@@ -4,10 +4,10 @@
   const modal = $('dialog')
   const menu = $('lessons')
   document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) menu.open = false
+    if (menu && !menu.contains(event.target)) menu.open = false
   })
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
+    if (event.key === 'Escape' && menu?.open) {
       menu.open = false
       menu.querySelector('summary').focus()
     }
@@ -17,6 +17,7 @@
     $('dialog-title').textContent = heading
     $('dialog-body').innerHTML = html
     modal.showModal()
+    modal.scrollTop = 0
   }
   $('close').onclick = () => modal.close()
   modal.onclick = e => {
@@ -24,19 +25,36 @@
     if (e.target === modal && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) modal.close()
   }
 
-  function bindPhotos(pause) {
-    for (const link of document.querySelectorAll('.photos .archive')) link.onclick = () => pause()
+  function credit(id) {
+    const source = $(id).cloneNode(true)
+    source.removeAttribute('id')
+    source.className = 'credit'
+    return source
+  }
+
+  function bindPhotos(pause = () => {}) {
+    for (const button of document.querySelectorAll('button[data-profile]')) {
+      button.onclick = () => {
+        pause()
+        const content = $('profile-' + button.dataset.profile).content.cloneNode(true)
+        const details = content.querySelector('details')
+        for (const frame of content.querySelectorAll('[data-face]')) {
+          const file = frame.dataset.face
+          frame.append(document.querySelector(`[data-portrait="${file}"] img`).cloneNode())
+          details.append(credit(file + '-credit'))
+        }
+        openDialog('People & history', '', 'history')
+        $('dialog-body').append(content)
+      }
+    }
     for (const button of document.querySelectorAll('.photos .enlarge')) {
       button.onclick = () => {
         pause()
-        const { title, note, credit } = button.dataset
+        const { title, note, credit: source } = button.dataset
         const description = document.createElement('p')
         description.textContent = note
-        const source = $(credit).cloneNode(true)
-        source.removeAttribute('id')
-        source.className = 'credit'
         openDialog(title, '', 'photo')
-        $('dialog-body').append(button.querySelector('img').cloneNode(), description, source)
+        $('dialog-body').append(button.querySelector('img').cloneNode(), description, credit(source))
       }
     }
   }
