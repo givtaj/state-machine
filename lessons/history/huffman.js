@@ -33,7 +33,7 @@
     { rows: [['Via A', 'Amber', 'Off'], ['Via B', 'Blue', 'Off']], why: 'The color already tells the two states apart.' },
   ]
   mount({
-    question: 'Two call buttons share one lamp. If you only need to know that someone called, do you have to remember which button they pressed?',
+    question: 'Two call buttons on a bus light up the same sign. Does the bus need to remember which button a passenger pressed?',
     goal: `<div class="fold-goal"><div><span>On via A</span><span>On via B</span></div>
       <svg viewBox="0 0 60 64" aria-hidden="true"><path d="M1 8C32 8 15 32 41 32H55M1 56C32 56 15 32 41 32M49 25l8 7-8 7"/></svg>
       <span>On</span></div><strong>Two ways in · one memory</strong>`,

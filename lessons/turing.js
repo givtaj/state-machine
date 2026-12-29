@@ -286,17 +286,7 @@
       Rules: JSON.stringify(definition, null, 2),
     })
   }
-  document.querySelectorAll('.enlarge').forEach((button, i) => {
-    button.onclick = () => {
-      pause()
-      const title = i ? 'A working model of the Turing machine' : 'Alan Turing at Princeton, 1936'
-      const note = i ? 'Turing described an imaginary machine in 1936. Much later, Mike Davey built this version. The reel feeds a strip of white film past a marker that writes the digits.' :
-        'In the year of this photograph, Turing described a machine that could follow precise instructions, one step at a time.'
-      const credit = $(i ? 'machine-credit' : 'portrait-credit')
-      openDialog(title, `<p>${note}</p><p class="credit">${credit.innerHTML}</p>`, 'photo')
-      $('dialog-body').prepend(button.querySelector('img').cloneNode())
-    }
-  })
+  window.resources.bindPhotos(pause)
   guess()
   setupTuringProof({ mark, pause, reduced })
   setupTuringExperiments({ mark, pause, reduced })

@@ -135,6 +135,7 @@
       const input = event.target.closest('[data-input]')
       if (input) send(input.dataset.input)
     })
+    window.resources.bindPhotos(pause)
     document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
     window.addEventListener('pagehide', pause)
     $('terms').onclick = () => {

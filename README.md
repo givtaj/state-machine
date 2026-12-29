@@ -1,6 +1,6 @@
 # State Machine
 
-[**Start Lesson 1**](https://givtaj.github.io/state-machine/) · [Turing’s proof](https://givtaj.github.io/state-machine/01-turing.html#proof) · [Print queue lab](https://givtaj.github.io/state-machine/print-queue.html) · [Rust SDK](#rust-sdk)
+[**Start Lesson 1**](https://givtaj.github.io/state-machine/) · [Turing’s proof](https://givtaj.github.io/state-machine/01-turing.html#proof) · [Rust SDK](#rust-sdk)
 
 Can a machine predict what every other machine will do? Try both answers when the copier finds itself on the list.
 
@@ -45,13 +45,9 @@ The dates follow the works used in the lessons, including Shannon’s signed
 manuscript and Kleene’s research memorandum. Each history panel links to the
 source and identifies the teaching examples we designed for the course.
 
-**[Practice lab · The print queue](https://givtaj.github.io/state-machine/print-queue.html)**
-
-Try starting a job with the printer offline, then online. Save the history
-as JSON and [replay it in Rust](#replay-a-json-trace).
-
-Every lesson runs in the browser. **View code** shows the TypeScript and Rust
-examples alongside the rules.
+Select a photo to see the full image, its source and how it relates to the
+lesson. In Lessons 7–9, **View portrait** opens the original archive online.
+**View code** shows the TypeScript and Rust examples alongside the rules.
 
 ### Run the lessons offline
 
@@ -64,8 +60,9 @@ node lessons/build.mjs
 node --test lessons/*.test.mjs
 ```
 
-Open `lessons/dist/index.html`. Each page embeds its WebAssembly engine, artwork
-and fonts. Keep the HTML files together so the **Lessons** menu works.
+Open `lessons/dist/index.html`. Each page embeds its WebAssembly engine, artwork,
+[photographs](lessons/photos/README.md) and fonts. Keep the HTML files together
+so the **Lessons** menu works.
 [GitHub Actions](.github/workflows/pages.yml) builds and tests the same pages
 on each push to `main` and deploys only `lessons/dist` to GitHub Pages.
 
@@ -88,8 +85,6 @@ succeeds, the job finishes, and a late cancellation leaves it completed.
 See the [rules](examples/job/model.rs) and [console adapter](examples/job/main.rs).
 
 ## Replay a JSON trace
-
-In the [practice lab](https://givtaj.github.io/state-machine/print-queue.html), choose **View JSON** and **Save JSON**. To verify the exported history against the Rust job model, run `cargo run --locked -p state-machine-json -- "$HOME/Downloads/job-trace.json"`.
 
 From the repository root, verify both example histories against the Rust rules.
 

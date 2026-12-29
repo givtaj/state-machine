@@ -285,20 +285,7 @@
 
   function stopAll() { pauseLive(); stopGuide() }
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll() })
-  $('portrait').onclick = () => {
-    stopAll()
-    openDialog('Alan Turing, 1936', `<p class="credit">${$('portrait-credit').innerHTML}</p>`, 'photo')
-    $('dialog-body').prepend($('portrait').querySelector('img').cloneNode())
-  }
-  $('drawing').onclick = () => {
-    stopAll()
-    openDialog('A reminder on the tape', '<p>The red × means “write another 1 later.” This drawing illustrates Turing’s paper design.</p>', 'photo')
-    const diagram = $('drawing').querySelector('svg').cloneNode(true)
-    // Keep references to the original gradients and reels in the document.
-    diagram.querySelector('defs').remove()
-    diagram.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'))
-    $('dialog-body').prepend(diagram)
-  }
+  window.resources.bindPhotos(stopAll)
   $('source').onclick = () => {
     stopAll()
     showExamples('Turing’s Example II', { TypeScript: window.codeExamples.typescript,

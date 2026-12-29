@@ -68,6 +68,7 @@
   $('post-reset').onclick = () => { pause(); run.reset(); show() }
   $('post-less').onclick = () => start(count - 1)
   $('post-more').onclick = () => start(count + 1)
+  window.resources.bindPhotos(pause)
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
   start(3)
 

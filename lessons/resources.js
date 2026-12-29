@@ -24,18 +24,32 @@
     if (e.target === modal && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) modal.close()
   }
 
+  function bindPhotos(pause) {
+    for (const link of document.querySelectorAll('.photos .archive')) link.onclick = () => pause()
+    for (const button of document.querySelectorAll('.photos .enlarge')) {
+      button.onclick = () => {
+        pause()
+        const { title, note, credit } = button.dataset
+        const description = document.createElement('p')
+        description.textContent = note
+        const source = $(credit).cloneNode(true)
+        source.removeAttribute('id')
+        source.className = 'credit'
+        openDialog(title, '', 'photo')
+        $('dialog-body').append(button.querySelector('img').cloneNode(), description, source)
+      }
+    }
+  }
+
   function showExamples(heading, examples, first = 'TypeScript') {
     openDialog(heading, `<div class="code-bar">
       <div class="tabs" role="group" aria-label="Code example">${Object.keys(examples).map(key => `<button>${key}</button>`).join('')}</div>
       <button class="outline" id="copy">${icon('duplicate')}Copy</button>
-    </div><pre tabindex="0"><code id="snippet"></code></pre>
-    <div id="save-row" hidden><span>Replay this run with the Rust verifier.</span><a download="job-trace.json" id="save">Save JSON</a></div>`, 'code')
-    if (examples.History) $('save').href = 'data:application/json;charset=utf-8,' + encodeURIComponent(examples.History)
+    </div><pre tabindex="0"><code id="snippet"></code></pre>`, 'code')
     const snippet = $('snippet'), copy = $('copy')
     const tabs = [...document.querySelectorAll('.tabs button')]
     let text
     function select(key) {
-      $('save-row').hidden = key !== 'History'
       for (const tab of tabs) tab.setAttribute('aria-pressed', tab.textContent === key)
       copy.innerHTML = icon('duplicate') + 'Copy'
       text = examples[key]
@@ -71,5 +85,5 @@
     select(first)
   }
 
-  window.resources = { openDialog, showExamples }
+  window.resources = { openDialog, showExamples, bindPhotos }
 })()

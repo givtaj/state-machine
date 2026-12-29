@@ -1,10 +1,6 @@
 /* Turing’s second table shares the type, paper and controls of Lesson 1. */
 .growing-hero{grid-template-columns:1.04fr 1fr;gap:3%}
-.growing-hero .photos{grid-template-columns:1fr 3fr;width:100%;max-width:550px}
 .growing-hero h1{font-size:clamp(35px,4.05vw,52px)}
-#drawing{height:auto;aspect-ratio:9/4;background-color:#f0ede4;background-image:repeating-linear-gradient(5deg,transparent 0 9px,#aaa68b0d 9px 10px)}
-#drawing>svg:first-child,#dialog-body>svg{width:100%;height:auto}
-#dialog-body>svg{margin:0 auto 15px;max-height:58dvh}
 .paper-link{display:inline-flex;align-items:center;font-size:14px;gap:5px;font-weight:595;margin-top:13px}
 .paper-link .icon{width:15px}
 .little{color:#484f46;gap:5px;min-height:40px;font-size:14px}
@@ -117,7 +113,6 @@ details[open] summary .icon:last-child{transform:rotate(180deg)}
 }
 @media(max-width:880px){
   .growing-hero{grid-template-columns:1fr;gap:18px}
-  .growing-hero .photos{max-width:100%}
   .growing-hero h1{font-size:clamp(30px,6.6vw,43px)}
   .writing{padding-block:52px 25px}
   #guesses{min-width:80%}
@@ -133,9 +128,6 @@ details[open] summary .icon:last-child{transform:rotate(180deg)}
 @media(max-width:550px){
   .growing-hero{gap:14px}
   .growing-hero h1{font-size:8.1vw}
-  .growing-hero .photos{grid-template-columns:1fr 2.7fr}
-  .growing-hero .photos figcaption{font-size:10px}
-  #drawing{aspect-ratio:2.025}
   .paper-link{margin-top:8px;font-size:13px}
   #guesses{width:100%;gap:8px}
   #guesses button{width:auto;font-size:21px;min-height:44px}

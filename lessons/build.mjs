@@ -1,17 +1,16 @@
 // Generate each lesson as one file that also works directly from disk, with no fetch or server.
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { course, footer, menu } from './course.mjs'
+import { gallery } from './photos/collection.mjs'
 import { machines, paths, reduced } from './history/machines.mjs'
 import { examples as historyExamples } from './history/examples.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const run = (tool, ...args) => execFileSync(tool, args, { stdio: 'inherit' })
 const read = path => readFileSync(path, 'utf8')
-const photo = path => 'data:image/jpeg;base64,' + readFileSync('photos/' + path).toString('base64')
 const inline = data => JSON.stringify(data).replaceAll('<', '\\u003c')
-const json = path => inline(JSON.parse(read(path)))
 const script = js => `<script>\n${js.replace(/<\/script/gi, '<\\/script')}\n</script>`
 
 // Use the same release build as the Node package, with browser-specific glue.
@@ -44,7 +43,7 @@ function render(path, fields) {
   return page
 }
 
-const commonStyle = read('lesson.css').replace('fonts/dm-sans.woff2',
+const commonStyle = [read('lesson.css'), read('turing.css')].join('\n').replace('fonts/dm-sans.woff2',
   'data:font/woff2;base64,' + readFileSync('fonts/dm-sans.woff2').toString('base64'))
 const pencil = read('pencil.svg').trimEnd()
 const revision = process.env.GITHUB_SHA
@@ -75,12 +74,11 @@ mkdirSync('dist', { recursive: true })
 lesson('01-turing.html', {
   title: 'Turing’s paper machine · Lesson 01',
   content: render('turing.html', {
-    PORTRAIT: photo('turing-1936.jpg'),
-    MACHINE: photo('davey-2012.jpg'),
+    ...gallery('turing'),
     PENCIL: pencil,
     INSTRUMENTS: read('proof-instruments.svg'),
   }),
-  style: ['turing.css', 'turing-proof.css', 'turing-experiments.css'].map(read).join('\n'),
+  style: ['turing-proof.css', 'turing-experiments.css'].map(read).join('\n'),
   model: read('turing-machine.js'),
   examples: 'turing-examples.js',
   controller: ['turing-proof.js', 'turing-experiments.js', 'turing.js'],
@@ -88,19 +86,18 @@ lesson('01-turing.html', {
 lesson('02-growing.html', {
   title: 'Turing’s second machine · Lesson 02',
   content: render('growing.html', {
-    PORTRAIT: photo('turing-1936.jpg'),
-    DRAWING: read('tape-drawing.svg'),
+    ...gallery('growing'),
     PENCIL: pencil,
   }),
-  style: read('turing.css') + '\n' + read('growing.css'),
+  style: read('growing.css'),
   model: read('growing-machine.js'),
   examples: 'growing-examples.js',
   controller: 'growing.js',
 })
 lesson('03-post.html', {
   title: 'Emil Post’s worker · Lesson 03',
-  content: render('post.html', { FOOTER: footer(2) }),
-  style: read('turing.css') + '\n' + read('post.css'),
+  content: render('post.html', { ...gallery('post'), FOOTER: footer(2) }),
+  style: read('post.css'),
   model: read('post-machine.js'),
   examples: 'post-examples.js',
   controller: 'post.js',
@@ -111,24 +108,20 @@ for (const [index, { key, file, title, year, number }] of course.entries()) {
   const extra = key === 'huffman' ? { reduced } : key === 'rabin-scott' ? { paths } : {}
   lesson(file, {
     title: `${title} · Lesson ${number}`,
-    content: render('history/lesson.html', { NAME: title, NUMBER: number, YEAR: year, FOOTER: footer(index) }),
-    style: ['turing.css', 'history/bench.css', `history/${key}.css`].map(read).join('\n'),
+    content: render('history/lesson.html', {
+      ...gallery(key), NAME: title, NUMBER: number, YEAR: year, FOOTER: footer(index),
+    }),
+    style: ['history/bench.css', `history/${key}.css`].map(read).join('\n'),
     model: 'window.instrument = ' + inline({ ...machine, ...extra }),
     examples: historyExamples(machine),
     controller: ['history/bench.js', `history/${key}.js`],
   })
 }
-lesson('print-queue.html', {
-  title: 'The print queue · Practice lab',
-  content: render('page.html', { ART: read('art.svg') }),
-  model: `window.jobDefinition = ${json('../npm/rules/job.json')}
-window.jobTrace = ${json('../contracts/v1/fixtures/job.json')}`,
-  examples: 'examples.js',
-  controller: 'lesson.js',
-})
 
-// Start the course at Lesson 01 and keep older print-job bookmarks working.
-for (const [alias, file] of [['index.html', '01-turing.html'], ['01-job.html', 'print-queue.html'], ['02-job.html', 'print-queue.html']]) {
-  writeFileSync('dist/' + alias, `<!doctype html><meta charset="utf-8"><title>State Machine</title>
-<meta http-equiv="refresh" content="0;url=${file}"><a href="${file}">Open lesson</a>\n`)
+// Remove the former lab and its aliases from incremental builds too.
+for (const old of ['print-queue.html', '01-job.html', '02-job.html']) {
+  rmSync('dist/' + old, { force: true })
 }
+const first = course[0].file
+writeFileSync('dist/index.html', `<!doctype html><meta charset="utf-8"><title>State Machine</title>
+<meta http-equiv="refresh" content="0;url=${first}"><a href="${first}">Open lesson</a>\n`)

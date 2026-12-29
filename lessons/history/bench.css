@@ -1,7 +1,17 @@
 :root{--green:#25614d;--sage:#e2eee5;--brass:#936125;--ivory:#fffdf5;--graphite:#39443e}
-.history-intro{grid-template-columns:1.55fr 1fr;gap:4%;padding:32px 0}
+.history-intro{gap:4%}
+.history-intro h1{text-wrap:balance}
 .history-intro p{max-width:61ch}
-#goal{display:grid;place-items:center;gap:10px;text-align:center;font-size:14px;color:var(--muted)}
+.history-intro .archive{container-type:inline-size;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;
+  background:repeating-linear-gradient(5deg,transparent 0 2px,#ffffff05 2px 3px),#293e36;color:var(--ivory);text-decoration:none}
+.archive::before{content:'';position:absolute;inset:5%;border:1px solid #d6bd8b88;border-radius:3px}
+.archive span{display:flex;align-items:center;gap:.22em;font-size:clamp(10px,8cqi,15px);font-weight:550}
+.archive .collection{font-size:clamp(8px,6.6cqi,14px);color:#e1c99b;text-transform:uppercase;letter-spacing:.1em}
+.archive .monogram{font:400 28cqi/1.1 var(--serif);letter-spacing:-.07em;padding-right:.07em}
+.archive .icon{width:1em;height:1em}
+.archive:hover::before,.archive:focus-visible::before{border-color:#e1c99b}
+.archive:hover span:last-child{text-decoration:underline}
+#goal{display:grid;justify-items:start;gap:10px;margin-top:18px;font-size:14px;color:var(--muted)}
 #goal strong{color:var(--ink);font-weight:630}
 .bench,.puzzle-card{border:1px solid #dcd9ce;border-radius:16px;box-shadow:0 6px 21px #5c482408;background:white;overflow:hidden}
 .bench{display:grid;grid-template-columns:minmax(0,61fr) minmax(350px,39fr);margin:28px 0 0}
@@ -41,6 +51,7 @@
 .under-bench details:last-child:not([open]) summary{justify-content:flex-end}
 .under-bench summary{gap:9px;min-height:36px}
 .under-bench details[open]>div{margin:8px 0 12px;border:1px solid var(--line);border-radius:11px;background:white;padding:22px;display:grid;gap:14px}
+#history-notes{display:grid;gap:14px}
 .under-bench table{border-collapse:collapse;font-size:14px;text-align:left;width:100%;font-variant-numeric:tabular-nums}
 .under-bench th,.under-bench td{padding:10px 8px;border-bottom:1px solid #e8ebe8}
 .under-bench th{font-weight:620}
