@@ -1,0 +1,22 @@
+.probe-line,.probe-lamp,.probe-keys,.probe-way,.probe-choices,.probe-test{display:flex;align-items:center;justify-content:center;gap:12px}
+.probe-lamp{flex-direction:column;gap:5px;font-weight:625}
+.probe-lamp i{border-radius:50%;background:radial-gradient(circle at 30% 27%,#ebe3cb 0 5%,#918a73 9%,#3e473e 44%);
+  width:36px;height:36px;border:3px solid #afa58b;box-shadow:0 0 0 1px #685d4b}
+.probe-lamp.q4 i{background:radial-gradient(circle at 40% 40%,#fffccc,#ffc656 60%,#9f4e0d);box-shadow:0 0 0 1px #685d4b,0 0 16px #f4c4508a}
+.meter-face{width:min(97%,509px);filter:drop-shadow(0 6px 5px #34291535)}
+#needle{transition:transform .47s cubic-bezier(.27,.96,.29,1.08)}
+[data-state=q4] #probe-light{fill:url(#bulb-on);filter:drop-shadow(0 0 14px #f9db6290)}
+[data-state=q1] .dial-q1,[data-state=q2] .dial-q2,[data-state=q3] .dial-q3,[data-state=q4] .dial-q4{fill:var(--blue)}
+.probe-keys{margin-top:20px;gap:22px}
+.probe-keys button{width:clamp(75px,19cqw,102px);font-size:23px}
+.probe-choices{justify-content:flex-start;gap:15px}
+.probe-way{gap:7px;border-radius:7px;padding:8px 11px;background:#f6f5ee;font-size:16px;font-weight:650}
+.probe-way .probe-lamp{flex-direction:row-reverse;gap:9px}
+.probe-way i{width:15px;height:15px;border-width:1px}
+.probe-way .icon{width:15px}
+@media(max-width:550px){
+  .probe-lamp i{width:28px;height:28px}
+  .probe-line{gap:20px}.probe-way i{width:15px;height:15px}
+  .probe-keys button{font-size:19px}
+  .probe-test{gap:9px}
+}

@@ -31,15 +31,20 @@ summary::-webkit-details-marker{display:none}
 summary .icon{width:16px}
 #lessons[open] summary .icon{transform:rotate(180deg)}
 #lessons div{position:absolute;left:8px;top:calc(100% + 10px);background:white;border:1px solid var(--line);border-radius:13px;max-width:calc(100vw - 32px);
-  padding:6px;box-shadow:0 12px 32px #1c30431c;width:max-content}
-#lessons a{padding:12px 14px;gap:12px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:8px}
-#lessons span{font-size:12px;letter-spacing:1px}
+  padding:6px;box-shadow:0 12px 32px #1c30431c;width:max-content;max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+#lessons a{padding:10px 12px;gap:12px;font-size:15px;min-height:42px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:8px}
+#lessons span{font-size:12px;letter-spacing:1px;width:2em;flex:none;font-variant-numeric:tabular-nums}
+#lessons small{margin-left:auto;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+#lessons strong{display:block;color:var(--muted);font-size:12px;letter-spacing:.8px;padding:9px 12px;text-transform:uppercase}
+#lessons a:last-child{border-top:1px solid var(--line);margin-top:4px}
 #lessons a:hover,#lessons a[aria-current],summary:hover{color:var(--blue)}
 #lessons a:hover,#lessons a[aria-current]{background:var(--faint)}
 @media(max-width:680px){
   #lessons{margin-left:10px;padding-left:10px}summary{font-size:13px;gap:2px}
   .brand span{display:none}#lessons div{left:-40px}
+  #lessons a{font-size:14px;gap:7px;padding:9px 7px}
 }
+@media(max-width:370px){nav{gap:4px}#lessons{margin-left:5px;padding-left:6px}#lessons div{left:-30px}#lessons a{font-size:13px}}
 .outline,.quiet{border-radius:9px;min-height:38px;padding:0 14px}
 .quiet{color:#485668;padding:0 6px}
 .outline{background:white;border:1px solid #d5dbe6;box-shadow:0 1px 2px #12274c08}

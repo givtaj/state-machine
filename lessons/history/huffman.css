@@ -1,0 +1,26 @@
+.fold-goal,.call-keys,.lamp-rows{display:flex;align-items:center;justify-content:center;gap:8px}
+.fold-goal div{display:grid;gap:6px}
+.fold-goal span,.lamp-rows span{padding:7px 12px;border:1px solid #ccc9b8;background:var(--ivory);border-radius:8px;font-size:15px;font-weight:595}
+#goal .fold-goal svg{stroke:#657568;stroke-width:2;fill:none;width:60px}
+.fold-goal>span,.lamp-rows .selected{background:var(--sage);border-color:#538272;color:var(--green)}
+.call-lamp,.call-keys{width:min(97%,481px)}
+.lamp-halo{opacity:0}
+#apparatus:not([data-state=idle]) .lamp-glass{fill:url(#lamp-on)}
+#apparatus:not([data-state=idle]) .lamp-halo{opacity:1}
+#apparatus:not([data-state=idle]) #lamp-word{fill:#4a361d}
+.calling{stroke:#cc8b2f}
+.call-keys{justify-content:space-between;margin-top:8px}
+.call-keys button{width:29%;font-size:clamp(14px,4cqw,17px)}
+.call-keys button:nth-child(2){background:linear-gradient(#fdfbf1,#b9cbbf)}
+#fold-rows{min-height:43px;background:#fffdf7;margin:24px 0 -7px;padding:8px 19px;border-radius:8px;border:1px solid #bcbcab;color:var(--blue)}
+#fold-rows:hover{background:#fffae9;border-color:#a98259}
+.lamp-rows{justify-content:flex-start;gap:6px}
+.lamp-rows span{font-size:14px;min-width:55px;text-align:center;padding:8px 10px}
+#puzzle-art table{border-collapse:collapse;font-size:15px;background:#fffdf6;width:min(100%,385px)}
+#puzzle-art th,#puzzle-art td{border:1px solid #d5d3c4;padding:8px 10px;font-weight:540}
+#puzzle-art thead th{background:#e2e8dd;font-size:14px}
+@media(max-width:550px){
+  .fold-goal span{padding:4px 10px;font-size:14px}
+  .fold-goal div{gap:4px}
+  #puzzle-art th,#puzzle-art td{padding:7px 6px;font-size:13px}
+}

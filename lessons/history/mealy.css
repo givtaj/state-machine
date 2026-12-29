@@ -1,0 +1,47 @@
+.price,.vend-keys,.fare-counter,.fare-sign,.vend-rule{display:flex;align-items:center;justify-content:center;gap:12px}
+.fare-coin{font:700 23px/1 Georgia,serif;width:1.75em;height:1.75em;border-radius:50%;
+  color:#89511e;display:inline-grid;place-items:center;background:linear-gradient(125deg,#df9b32,#ffe6a1 48%,#eeb951 80%);border:1px solid #995a23;
+  box-shadow:inset 0 0 0 2px #f6d280,inset 0 0 0 3px #a36c33,0 2px #a46625,0 4px 3px #68482838;text-shadow:0 1px #ffefbf}
+.fare-ticket{font-size:15px;display:inline-flex;align-items:center;background:#ffdea0;color:#7e361c;letter-spacing:1.5px;text-transform:uppercase;
+  border:1px solid #a1723d;border-radius:4px;padding:4px;font-weight:770;
+  mask:radial-gradient(circle at 0,transparent 5px,#111 5.5px) left/51% 100% no-repeat,radial-gradient(circle at 100%,transparent 5px,#111 5.5px) right/51% 100% no-repeat}
+.fare-ticket span{border:1px solid #b96744;border-right:2px dashed #b96744;padding:8px 11px;margin-right:15px}
+.price .icon{width:24px}
+.dispenser{width:min(90%,420px)}
+.vend-case{display:grid;grid-template-columns:1fr 30%;gap:13px 10%;align-items:center;
+  padding:4% 8% 6%;border-radius:24px 24px 13px 13px;border:2px solid #253e37;
+  background:linear-gradient(155deg,#638b7e,#3e675e 51%,#294e48);
+  box-shadow:inset 0 4px #93afa1,inset 0 -4px #23423b,0 4px #263e36,0 9px 10px #423b2a46}
+.fare-sign{grid-column:1/-1;justify-content:space-between;font:600 clamp(21px,5.6cqw,29px)/1.2 var(--serif);color:#fff3d3;
+  border-bottom:1px solid #adbeab;padding-bottom:10px;letter-spacing:1px}
+.fare-sign span{font:650 clamp(14px,3cqw,16px)/1.5 DM,sans-serif;letter-spacing:.3px}
+.fare-counter{justify-content:flex-start;font-weight:620;color:var(--ivory);font-size:16px}
+.fare-window{display:grid;place-items:center;width:53px;height:53px;box-shadow:0 1px #bcbca7;border:4px solid #19362f;border-radius:8px;
+  background:linear-gradient(#c0b59b,#fdf5db 22%,#fff8dd 75%,#c2b9a2)}
+.fare-window b{font:630 34px var(--mono);color:#364139}
+.fare-slot{height:20px;align-self:center;box-shadow:inset 0 3px #c5cfbb,0 2px #182f23;border:2px solid #314233;background:#81927e;border-radius:6px;position:relative}
+.fare-slot>div{display:grid;place-items:end center;overflow:hidden;height:70px;position:absolute;inset:auto 10% 4px;border-bottom:6px solid #14261d;border-radius:3px}
+.fare-slot .fare-coin{opacity:0}
+.fare-tray{display:grid;place-items:center;position:relative;grid-column:1/-1;height:78px;background:linear-gradient(#152821,#263e35 60%,#354d43);
+  border-radius:8px;border:3px solid #1c362f;box-shadow:0 2px #698d7b,inset 0 -7px #73887a;overflow:hidden}
+#tray-label{position:absolute;font-size:14px;color:#c5d6c6;letter-spacing:.25px}
+#dropped{animation:none}
+#dropped>*{animation:deliver .5s ease-out}
+@keyframes deliver{0%,34%{transform:translateY(-150%) rotate(-5deg)}80%{transform:translateY(2px)}}
+.vend-keys{margin-top:24px;gap:16px}
+.vend-keys .fare-coin{font-size:14px}
+.vend-rule{justify-content:flex-start;gap:7px;flex-wrap:wrap;font-weight:610}
+.vend-rule span,.vend-rule strong{border-radius:6px;padding:6px 9px;background:#f6f4ec}
+.vend-rule strong{color:var(--green);background:var(--sage)}
+#puzzle-art .vend-rule{justify-content:center;font-size:17px}
+#puzzle-art .vend-rule span{background:var(--ivory);border:1px solid #cdc6b4}
+#puzzle-art .vend-rule strong{font-size:24px;background:#ffe5a7;min-width:45px}
+@media(max-width:550px){
+  .price .fare-coin{font-size:18px}.price .fare-ticket{font-size:12px}
+  .vend-case{gap:9px 8%;padding:4% 7% 6%;border-radius:16px}
+  .fare-sign{padding-bottom:5px}.fare-window{width:43px;height:43px}.fare-window b{font-size:27px}
+  .fare-counter{font-size:14px;gap:8px}.fare-tray{height:62px}.fare-ticket{font-size:12px}
+  .vend-keys{gap:9px;margin-top:18px}.vend-keys button{font-size:14px;padding-inline:12px}
+  .vend-rule,#puzzle-art .vend-rule{gap:5px;font-size:13px}
+  .vend-rule span,.vend-rule strong{padding:6px}
+}

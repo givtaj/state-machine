@@ -2,14 +2,37 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
+import { course } from './course.mjs'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
-const pages = ['01-turing.html', '02-growing.html', '03-post.html', 'print-queue.html']
+const pages = course.map(item => item.file)
 const redirects = {
   'index.html': '01-turing.html',
   '01-job.html': 'print-queue.html',
   '02-job.html': 'print-queue.html',
 }
+
+test('ten dated lessons form one chronological path into the separate practice lab', () => {
+  const dated = course.slice(0, -1)
+  assert.deepEqual(dated.map(item => item.year),
+    [1936, 1936, 1936, 1937, 1943, 1951, 1954, 1955, 1956, 1959])
+  assert.equal(course.at(-1).file, 'print-queue.html')
+  for (const [i, item] of course.entries()) {
+    const page = read('dist/' + item.file)
+    const links = page.match(/<details id="lessons">([\s\S]*?)<\/details>/)[1]
+    assert.deepEqual([...links.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]), pages)
+    assert.ok(links.includes(`href="${item.file}" aria-current="page"`))
+    assert.equal(links.match(/aria-current="page"/g).length, 1)
+    assert.ok(page.includes(`<h1>${item.title}</h1>`))
+    if (item.year) {
+      const number = String(i + 1).padStart(2, '0')
+      assert.ok(item.file.startsWith(number + '-'))
+      assert.ok(page.includes(`<span>Lesson ${number}</span> ${item.year}`))
+      const footer = page.match(/<footer class="next-lesson">([\s\S]*?)<\/footer>/)[1]
+      assert.ok(footer.includes(`href="${pages[i + 1]}"`))
+    }
+  }
+})
 
 test('Pages ships only the course, with working relative navigation and notices', () => {
   const files = readdirSync(new URL('dist/', import.meta.url)).filter(file => !file.startsWith('.'))

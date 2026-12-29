@@ -1,0 +1,59 @@
+<header class="prologue history-intro">
+  <div class="introduction">
+    <div class="kicker"><span>Lesson <!--NUMBER--></span> <!--YEAR--> <a href="#example">Try it <svg class="icon"><use href="#down"/></svg></a></div>
+    <h1><!--NAME--></h1>
+    <p id="question"></p>
+  </div>
+  <div id="goal"></div>
+</header>
+
+<section class="bench" id="example" aria-label="Interactive machine">
+  <div class="stage">
+    <div class="bench-bar">
+      <span id="instrument-name"></span>
+      <button id="restart"><svg class="icon"><use href="#rotate"/></svg>Start over</button>
+    </div>
+    <div id="apparatus"></div>
+  </div>
+  <div class="guide-pane">
+    <div role="status" aria-atomic="true">
+      <div class="kicker" id="step-label"></div>
+      <h2 id="story"></h2>
+      <p id="explanation"></p>
+    </div>
+    <div id="readout"></div>
+    <div class="run-controls">
+      <button class="go" id="play-run"></button>
+      <button id="back-run" aria-label="Back one step"><svg class="icon"><use href="#left"/></svg>Back</button>
+      <button id="step-run">One step<svg class="icon"><use href="#step"/></svg></button>
+    </div>
+  </div>
+</section>
+<div class="under-bench">
+  <details id="rule-book">
+    <summary><svg class="icon"><use href="#book"/></svg><span id="rules-name"></span><svg class="icon"><use href="#down"/></svg></summary>
+    <div id="rule-notes"></div>
+  </details>
+  <details id="paper">
+    <summary><span id="paper-name"></span><svg class="icon"><use href="#down"/></svg></summary>
+    <div id="history-notes"></div>
+  </details>
+</div>
+
+<section class="challenge" aria-labelledby="puzzle-title">
+  <div>
+    <div class="kicker" id="round"></div>
+    <h2 id="puzzle-title"></h2>
+    <p id="puzzle-hint"></p>
+  </div>
+  <div class="puzzle-card">
+    <div id="puzzle-art"></div>
+    <div id="picks" role="group" aria-labelledby="puzzle-title" aria-describedby="puzzle-hint"></div>
+    <div class="puzzle-feedback">
+      <p id="feedback" role="status"></p>
+      <button id="another" hidden></button>
+    </div>
+  </div>
+</section>
+<!--FOOTER-->
+<noscript>Enable JavaScript to run the interactive lesson.</noscript>

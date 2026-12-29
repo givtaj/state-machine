@@ -121,6 +121,9 @@ dialog[data-kind=photo] p.credit{font-size:13px;color:var(--muted);margin-top:9p
   .sample p{grid-column:1/-1}
   #original{padding:18px 14px}#original th,#original td{padding:9px 4px}#original table,#rules{font-size:13px}
   .next-lesson{gap:12px}
+  .next-lesson>a{min-height:42px;font-size:14px;gap:7px;white-space:normal}
+  .next-lesson>a span{flex-shrink:0}
+  .next-lesson>a:nth-child(2){margin-left:auto}
   dialog[data-kind=photo] h2{font-size:20px}
 }
 .history h2{font-size:clamp(28px,3vw,37px)}

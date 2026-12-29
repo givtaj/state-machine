@@ -1,0 +1,15 @@
+.lock-case{width:93%;max-width:535px;padding:2.4% 2.4% 5%;border-radius:4cqw;border:2px solid #25392c;
+  background:linear-gradient(165deg,#768d7c,#496257 55%,#354e43);
+  box-shadow:inset 0 3px 1px #e9edd489,inset 0 -3px 1px #273c33,0 5px #263831,0 7px #202d24,0 14px 15px #26251237}
+#apparatus .lock-face{width:100%;margin-bottom:3%}
+#lock-bolt{transition:transform .35s ease-in-out}
+[data-state=open] #lock-bolt{transform:translateX(-60px)}
+.on .glass{fill:url(#shine);filter:drop-shadow(0 0 7px #ffd26b99)}
+[data-state=alarm] #lock-state{fill:#ffb09c}
+[data-state=open] #lock-state{fill:#ffe194}
+.lock-keys{display:grid;grid-template-columns:repeat(5,1fr) 1.65fr;gap:3%;padding:0 2%}
+.lock-keys button{padding:0;min-width:0;min-height:clamp(43px,9cqw,56px);font-size:clamp(18px,4cqw,25px)}
+.lock-keys button:last-child{background:linear-gradient(#ffe197,#dcaa5f)}
+.lock-keys button:last-child:enabled:hover{background:#ffdf8a}
+.lock-keys button:disabled{opacity:.68}
+@media(max-width:550px){.lock-case{width:100%;padding-bottom:7%}.lock-keys{gap:2%;padding:0 1%}.lock-keys button{font-size:16px}}

@@ -2,12 +2,16 @@
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { course, footer, menu } from './course.mjs'
+import { machines, paths, reduced } from './history/machines.mjs'
+import { examples as historyExamples } from './history/examples.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const run = (tool, ...args) => execFileSync(tool, args, { stdio: 'inherit' })
 const read = path => readFileSync(path, 'utf8')
 const photo = path => 'data:image/jpeg;base64,' + readFileSync('photos/' + path).toString('base64')
-const json = path => JSON.stringify(JSON.parse(read(path))).replaceAll('<', '\\u003c')
+const inline = data => JSON.stringify(data).replaceAll('<', '\\u003c')
+const json = path => inline(JSON.parse(read(path)))
 const script = js => `<script>\n${js.replace(/<\/script/gi, '<\\/script')}\n</script>`
 
 // Use the same release build as the Node package, with browser-specific glue.
@@ -49,11 +53,12 @@ const provenance = /^[a-f0-9]{40}$/.test(revision ?? '') ? `<meta name="revision
 function lesson(file, { title, content, style = '', model, examples, controller }) {
   const page = render('shell.html', {
     TITLE: title,
+    MENU: menu,
     STYLE: `${provenance}<style>\n/*! ${read('fonts/OFL.txt')} */\n${commonStyle}\n${style}\n</style>`,
     CONTENT: content,
     ENGINE: script(engine) + script(model),
     RESOURCES: script(read('resources.js')),
-    EXAMPLES: script(read(examples)),
+    EXAMPLES: script(typeof examples === 'string' ? read(examples) : 'window.codeExamples = ' + inline(examples)),
     LESSON: [controller].flat().map(path => script(read(path))).join('\n'),
   }).replace(`href="${file}"`, `href="${file}" aria-current="page"`)
   // SVG symbols and controls share the document's ID space.
@@ -94,12 +99,25 @@ lesson('02-growing.html', {
 })
 lesson('03-post.html', {
   title: 'Emil Post’s worker · Lesson 03',
-  content: read('post.html'),
+  content: render('post.html', { FOOTER: footer(2) }),
   style: read('turing.css') + '\n' + read('post.css'),
   model: read('post-machine.js'),
   examples: 'post-examples.js',
   controller: 'post.js',
 })
+for (const [index, { key, file, title, year, number }] of course.entries()) {
+  const machine = machines[key]
+  if (!machine) continue
+  const extra = key === 'huffman' ? { reduced } : key === 'rabin-scott' ? { paths } : {}
+  lesson(file, {
+    title: `${title} · Lesson ${number}`,
+    content: render('history/lesson.html', { NAME: title, NUMBER: number, YEAR: year, FOOTER: footer(index) }),
+    style: ['turing.css', 'history/bench.css', `history/${key}.css`].map(read).join('\n'),
+    model: 'window.instrument = ' + inline({ ...machine, ...extra }),
+    examples: historyExamples(machine),
+    controller: ['history/bench.js', `history/${key}.js`],
+  })
+}
 lesson('print-queue.html', {
   title: 'The print queue · Practice lab',
   content: render('page.html', { ART: read('art.svg') }),

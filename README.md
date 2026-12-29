@@ -6,7 +6,11 @@ Can a machine predict what every other machine will do? Try both answers when th
 
 [![Step 5 of Turing’s proof. A copier reads its own instructions and asks you to predict whether it will keep writing.](docs/screenshots/turing.png)](https://givtaj.github.io/state-machine/01-turing.html#proof)
 
-## Interactive lessons
+## Ten interactive lessons, 1936–1959
+
+Follow ten milestones in the history of state machines. Each lesson starts
+with a problem you can try by hand. Play the machine, pause it, or step back
+to see which input changed the outcome.
 
 **[01 · Turing’s paper machine](https://givtaj.github.io/state-machine/01-turing.html)**
 
@@ -22,6 +26,24 @@ and [test a prediction](https://givtaj.github.io/state-machine/01-turing.html#li
 
 The first two lessons follow Examples I and II in [Turing’s 1936 paper](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=4).
 The third uses a program written for this course to demonstrate [Post’s independent model](https://www.wolframscience.com/prizes/tm23/images/Post.pdf#page=2).
+
+| [Try Shannon’s lock](https://givtaj.github.io/state-machine/04-shannon.html) | [Follow several paths at once](https://givtaj.github.io/state-machine/10-rabin-scott.html) |
+| --- | --- |
+| [![Three relays lit on the electric lock before the final key is pressed.](docs/screenshots/shannon.png)](https://givtaj.github.io/state-machine/04-shannon.html) | [![Three active paths after reading two ones.](docs/screenshots/rabin-scott.png)](https://givtaj.github.io/state-machine/10-rabin-scott.html) |
+
+| Year | Lesson | Try it |
+| --- | --- | --- |
+| 1937 | [04 · Shannon’s combination lock](https://givtaj.github.io/state-machine/04-shannon.html) | Press the right keys together to slide the bolt open. |
+| 1943 | [05 · McCulloch and Pitts’ neuron](https://givtaj.github.io/state-machine/05-neurons.html) | Send two signals separately, then together. |
+| 1951 | [06 · Kleene’s patterns](https://givtaj.github.io/state-machine/06-kleene.html) | Check a strip of dots and dashes without counting. |
+| 1954 | [07 · Huffman’s flow table](https://givtaj.github.io/state-machine/07-huffman.html) | Merge two rows and see if the call lamp still works. |
+| 1955 | [08 · The Mealy machine](https://givtaj.github.io/state-machine/08-mealy.html) | Get a ticket or a refund from the same starting balance. |
+| 1956 | [09 · Moore’s mystery box](https://givtaj.github.io/state-machine/09-moore.html) | Use the lamp to infer where the needle started. |
+| 1959 | [10 · Rabin and Scott’s paths](https://givtaj.github.io/state-machine/10-rabin-scott.html) | Track several possible states as a message arrives. |
+
+The dates follow the works used in the lessons, including Shannon’s signed
+manuscript and Kleene’s research memorandum. Each history panel links to the
+source and identifies the teaching examples we designed for the course.
 
 **[Practice lab · The print queue](https://givtaj.github.io/state-machine/print-queue.html)**
 
